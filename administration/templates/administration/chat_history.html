@@ -1,0 +1,90 @@
+{% extends 'administration/base.html' %}
+
+{% block title %}Patra Admin | Conversation History{% endblock %}
+{% block page_title %}Conversation Review{% endblock %}
+
+{% block content %}
+<div class="chart-container" style="margin-bottom: 2rem;">
+    <form action="{% url 'administration:chat_history' %}" method="GET" style="display: flex; gap: 1rem; align-items: flex-end;">
+        <div style="flex: 1;">
+            <label style="display: block; font-size: 0.875rem; margin-bottom: 0.5rem; color: var(--text-muted);">User 1</label>
+            <select name="user1" style="width: 100%; border: 1px solid var(--border); border-radius: 0.5rem; background-color: var(--bg-dark); color: var(--text-main); padding: 0.75rem;">
+                <option value="">Select User</option>
+                {% for u in users %}
+                <option value="{{ u.id }}" {% if request.GET.user1 == u.id|stringformat:"s" %}selected{% endif %}>{{ u.username }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div style="display: flex; align-items: center; justify-content: center; height: 3rem; color: var(--text-muted);">
+            <i data-lucide="arrow-left-right"></i>
+        </div>
+        <div style="flex: 1;">
+            <label style="display: block; font-size: 0.875rem; margin-bottom: 0.5rem; color: var(--text-muted);">User 2</label>
+            <select name="user2" style="width: 100%; border: 1px solid var(--border); border-radius: 0.5rem; background-color: var(--bg-dark); color: var(--text-main); padding: 0.75rem;">
+                <option value="">Select User</option>
+                {% for u in users %}
+                <option value="{{ u.id }}" {% if request.GET.user2 == u.id|stringformat:"s" %}selected{% endif %}>{{ u.username }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="height: 3rem; padding-left: 1.5rem; padding-right: 1.5rem;">
+            Load Conversation
+        </button>
+    </form>
+</div>
+
+{% if messages %}
+<div class="table-container">
+    <div style="padding: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+        <h3 style="margin: 0; font-size: 1rem;">Transcript</h3>
+        <span class="badge badge-outline" style="border: 1px solid var(--border);">{{ messages|length }} Messages</span>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th width="150">Sender</th>
+                <th>Message Content</th>
+                <th width="180">Timestamp</th>
+                <th width="100">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for msg in messages %}
+            <tr>
+                <td>
+                    <div style="font-weight: 600;">{{ msg.sender.username }}</div>
+                </td>
+                <td style="color: var(--text-main);">
+                    {% if msg.is_deleted_for_everyone %}
+                    <span style="font-style: italic; color: var(--danger);">[DELETED]</span>
+                    {% else %}
+                    {{ msg.content }}
+                    {% if msg.attachment %}
+                    <div style="font-size: 0.75rem; color: var(--primary); margin-top: 0.5rem;">Attachment: {{ msg.attachment.name }}</div>
+                    {% endif %}
+                    {% endif %}
+                </td>
+                <td>{{ msg.timestamp|date:"M d, H:i:s" }}</td>
+                <td>
+                    <form action="{% url 'administration:message_delete' msg.id %}" method="POST" onsubmit="return confirm('Are you sure?')">
+                        {% csrf_token %}
+                        <button type="submit" class="btn btn-outline" style="padding: 0.25rem 0.5rem; color: var(--danger);"><i data-lucide="trash-2" style="width: 14px; height: 14px;"></i></button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% elif request.GET.user1 and request.GET.user2 %}
+<div style="padding: 4rem; text-align: center; color: var(--text-muted);">
+    <i data-lucide="message-square-off" style="width: 48px; height: 48px; margin-bottom: 1rem;"></i>
+    <div>No messages found between these two users.</div>
+</div>
+{% else %}
+<div style="padding: 4rem; text-align: center; color: var(--text-muted);">
+    <i data-lucide="info" style="width: 48px; height: 48px; margin-bottom: 1rem;"></i>
+    <div>Select two users to view their conversation history.</div>
+</div>
+{% endif %}
+{% endblock %}

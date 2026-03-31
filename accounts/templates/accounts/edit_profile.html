@@ -1,0 +1,56 @@
+{% load static %}
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Edit Profile | Patra Connect</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#818cf8", "surface": "#0f172a", "on-surface": "#f8fafc",
+                        "surface-container": "#1e293b", "on-surface-variant": "#94a3b8",
+                    },
+                    fontFamily: { "headline": ["Manrope"], "body": ["Plus Jakarta Sans"], },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface font-body text-on-surface min-h-screen flex flex-col items-center justify-center p-6">
+    <div class="w-full max-w-xl bg-surface-container p-8 rounded-3xl border border-white/5 shadow-2xl">
+        <div class="flex items-center justify-between mb-8">
+            <h1 class="font-headline text-2xl font-extrabold tracking-tight">Edit Profile</h1>
+            <a href="{% url 'accounts:profile' %}" class="text-sm font-bold text-primary hover:underline">Back</a>
+        </div>
+
+        <form method="post" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+            <div class="flex flex-col gap-2">
+                <label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Profile Bio</label>
+                <textarea name="bio" rows="4" class="w-full bg-surface/40 border-white/5 focus:border-primary/50 focus:ring-0 rounded-2xl p-4 text-on-surface transition-all resize-none">{{ user.profile.bio }}</textarea>
+            </div>
+            
+            <div class="flex flex-col gap-2">
+                <label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant">Update Photo</label>
+                <div class="relative group">
+                    <input type="file" name="photo" class="hidden" id="photo-input"/>
+                    <label for="photo-input" class="w-full flex items-center justify-center gap-2 p-6 border-2 border-dashed border-white/5 rounded-2xl cursor-pointer group-hover:border-primary/40 transition-all">
+                        <span class="material-symbols-outlined text-on-surface-variant group-hover:text-primary">upload_file</span>
+                        <span class="text-sm font-medium text-on-surface-variant">Click to upload new image</span>
+                    </label>
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-primary text-surface font-extrabold py-4 rounded-2xl shadow-lg shadow-primary/20 hover:scale-[1.02] active:scale-[0.98] transition-all">
+                Save Changes
+            </button>
+        </form>
+    </div>
+</body>
+</html>

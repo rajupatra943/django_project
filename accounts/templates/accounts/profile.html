@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed-dim": "#a8c4ff",
+              "tertiary-container": "#4dc9f1",
+              "on-error": "#ffefef",
+              "secondary-fixed": "#bed2ff",
+              "error-container": "#f74b6d",
+              "surface": "#f9f5ff",
+              "outline": "#75729e",
+              "inverse-primary": "#8596ff",
+              "tertiary": "#00647c",
+              "secondary": "#0058ba",
+              "surface-container-high": "#e3dfff",
+              "on-surface": "#2c2a51",
+              "secondary-container": "#bed2ff",
+              "on-tertiary-container": "#003e4e",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-fixed": "#4dc9f1",
+              "surface-container": "#e9e5ff",
+              "primary-fixed-dim": "#7a8cf3",
+              "on-primary-fixed-variant": "#001b86",
+              "surface-bright": "#f9f5ff",
+              "surface-container-low": "#f3eeff",
+              "secondary-dim": "#004da4",
+              "on-tertiary-fixed": "#002732",
+              "on-primary-fixed": "#000000",
+              "on-background": "#2c2a51",
+              "on-tertiary": "#e2f6ff",
+              "on-primary-container": "#00156e",
+              "on-surface-variant": "#5a5781",
+              "on-secondary-fixed": "#00326f",
+              "surface-variant": "#ddd9ff",
+              "surface-tint": "#4052b6",
+              "on-error-container": "#510017",
+              "inverse-surface": "#0b082f",
+              "tertiary-dim": "#00576c",
+              "background": "#f9f5ff",
+              "inverse-on-surface": "#9c98c6",
+              "primary-fixed": "#8899ff",
+              "on-tertiary-fixed-variant": "#00485a",
+              "on-secondary-fixed-variant": "#004ea5",
+              "outline-variant": "#aca8d7",
+              "surface-container-highest": "#ddd9ff",
+              "primary-dim": "#3346a9",
+              "primary": "#4052b6",
+              "error-dim": "#a70138",
+              "error": "#b41340",
+              "on-secondary-container": "#004594",
+              "surface-dim": "#d4cfff",
+              "on-primary": "#f3f1ff",
+              "primary-container": "#8899ff",
+              "tertiary-fixed-dim": "#39bce2",
+              "on-secondary": "#f0f2ff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface min-h-screen flex">
+<!-- SideNavBar (The Anchor) -->
+<aside class="hidden md:flex flex-col p-6 gap-y-4 h-screen w-72 left-0 sticky bg-[#f3eeff] dark:bg-slate-900">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+</div>
+<div>
+<h1 class="font-headline font-bold text-[#4052b6] leading-none">Patra Connect</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant mt-1">The Ethereal Workspace</p>
+</div>
+</div>
+<nav class="flex flex-col gap-y-2">
+<a class="flex items-center gap-3 px-4 py-3 transition-all duration-300 ease-in-out text-[#5a5781] dark:text-slate-400 hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 rounded-xl" href="{% url 'chat:dashboard' %}">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">Messages</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 transition-all duration-300 ease-in-out text-[#5a5781] dark:text-slate-400 hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 rounded-xl" href="{% url 'core:landing' %}">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">Home</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 transition-all duration-300 ease-in-out bg-[#ffffff] dark:bg-slate-800 text-[#4052b6] dark:text-[#8899ff] rounded-xl shadow-sm" href="{% url 'accounts:profile' %}">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 transition-all duration-300 ease-in-out text-[#5a5781] dark:text-slate-400 hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 rounded-xl" href="{% url 'accounts:logout' %}">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">Logout</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-y-2 pt-6 border-t border-outline-variant/10">
+<a class="flex items-center gap-3 px-4 py-3 text-[#5a5781] hover:bg-[#ffffff]/50 rounded-xl transition-all" href="{% url 'chat:dashboard' %}">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="font-['Plus_Jakarta_Sans'] text-sm font-medium">Getting Started</span>
+</a>
+</div>
+</aside>
+<main class="flex-1 flex flex-col min-h-screen">
+<!-- TopAppBar -->
+<header class="flex justify-between items-center px-8 h-20 w-full top-0 sticky z-30 bg-[#f9f5ff] dark:bg-slate-950">
+<div class="flex items-center gap-4">
+<a href="{% url 'chat:dashboard' %}" class="md:hidden w-10 h-10 rounded-full hover:bg-black/5 flex items-center justify-center text-[#4052b6]">
+<span class="material-symbols-outlined">arrow_back</span>
+</a>
+<span class="font-headline font-extrabold text-2xl tracking-tight text-[#4052b6] dark:text-[#8899ff]">Profile Settings</span>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden lg:flex items-center bg-surface-container-low px-4 py-2 rounded-full border border-outline-variant/15">
+<span class="material-symbols-outlined text-on-surface-variant mr-2" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm w-48 font-body" placeholder="Search resources..." type="text"/>
+</div>
+<div class="flex items-center gap-3">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#f3eeff] transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="notifications">notifications</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[#f3eeff] transition-colors">
+<span class="material-symbols-outlined text-on-surface-variant" data-icon="settings">settings</span>
+</button>
+<div class="w-10 h-10 rounded-full overflow-hidden border-2 border-primary-container">
+<img alt="User profile" data-alt="Close-up portrait of a professional man with a friendly expression in a bright studio with soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWWcpB3ZC1NCS2W3tfny-nepq5SLzgmjhLnmw-yPyioj6gl7iRaFdj29lyypw9hdIv1o0bwHJZs5Xy0VBaGatR2c8pnaDUX6TOUWTWIIa63nGs4ayBBg5yKT0UmRymt3U5wayr_F3N13ou3dACdEAZspcC_ghLTVUiFfJxUJ1bP6WliqoQEQIxOyoq5DQn8S65r7zUkeoR24SnUTpBusHfipYasik8rV7tTsrUrk7u0Jn5L0VCzdNza2jnGA82MU0zD_w8YVVYY1g"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Content Canvas -->
+<div class="p-8 lg:p-12 space-y-12">
+<!-- Hero Profile Section: Asymmetric Layout -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+<div class="lg:col-span-4 relative group">
+<div class="absolute -inset-4 bg-gradient-to-tr from-primary/20 to-secondary/20 blur-3xl opacity-50 group-hover:opacity-70 transition-opacity"></div>
+<div class="relative bg-surface-container-lowest rounded-[2.5rem] p-8 shadow-sm overflow-hidden">
+<div class="relative w-40 h-40 mx-auto mb-6">
+<div class="absolute inset-0 bg-gradient-to-br from-primary to-secondary rounded-full animate-pulse opacity-20"></div>
+<img alt="User Avatar" class="w-full h-full object-cover rounded-full border-4 border-surface-container-lowest relative z-10" data-alt="Professional studio portrait of a man with clean-cut appearance wearing a charcoal suit against a soft lavender background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0lpqRvGvDjQq3VnkjTXgRMsif6mbPDPvfAwUI67cbfB6XRAFnZpktYNt5Ym0ozqEDVzIldWAwcbUeSom7OEE-KlQ7zJWTwJ5yNEfGETHq0Hno_l0XeCqta4yQc-sXnVz_yGT-n3HkH9yoej6fPbh86daLQdZic7TyaPxtQ-1mDdS3nrLfEjUYb9NHwrDZRb0FRKICIV_ztjhA4UGaUygNmunNUaWeoRomGH_6AC82zS6CSiU0ww6yUCe_kaL8_VkpRWCpWNbLueY"/>
+<button class="absolute bottom-1 right-1 bg-primary text-on-primary w-10 h-10 rounded-full flex items-center justify-center shadow-lg z-20 hover:scale-105 transition-transform">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</button>
+</div>
+<div class="text-center space-y-2">
+<h2 class="font-headline font-extrabold text-2xl text-on-surface">{{ profile_user.username }}</h2>
+<p class="text-on-surface-variant text-sm font-medium px-4">Patra Connect Member</p>
+</div>
+<div class="mt-8 pt-8 border-t border-outline-variant/10 flex justify-around">
+<div class="text-center">
+<span class="block font-headline font-bold text-xl text-primary">{% if profile_user.profile.is_online %}Online{% else %}Offline{% endif %}</span>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant">Status</span>
+</div>
+</div>
+</div>
+</div>
+<div class="lg:col-span-8 space-y-8">
+<div>
+<h3 class="text-sm font-bold uppercase tracking-[0.2em] text-primary mb-4">Biography</h3>
+<p class="text-on-surface-variant text-lg leading-relaxed font-light">
+                           {{ profile_user.profile.bio|default:"No bio available yet." }}
+                        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Notifications Settings -->
+<div class="glass-card p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-primary-container/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-icon="notifications_active">notifications_active</span>
+</div>
+<h4 class="font-bold text-on-surface">Notifications</h4>
+</div>
+</div>
+<ul class="space-y-4">
+<li class="flex items-center justify-between group">
+<span class="text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Project Mentions</span>
+<div class="w-10 h-5 bg-primary rounded-full relative flex items-center px-1">
+<div class="w-3.5 h-3.5 bg-on-primary rounded-full translate-x-4"></div>
+</div>
+</li>
+<li class="flex items-center justify-between group">
+<span class="text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">New File Shares</span>
+<div class="w-10 h-5 bg-primary rounded-full relative flex items-center px-1">
+<div class="w-3.5 h-3.5 bg-on-primary rounded-full translate-x-4"></div>
+</div>
+</li>
+<li class="flex items-center justify-between group">
+<span class="text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Daily Summary</span>
+<div class="w-10 h-5 bg-surface-container-high rounded-full relative flex items-center px-1">
+<div class="w-3.5 h-3.5 bg-white rounded-full"></div>
+</div>
+</li>
+</ul>
+</div>
+<!-- Privacy Settings -->
+<div class="glass-card p-6 rounded-xl shadow-sm border border-outline-variant/10">
+<div class="flex items-center justify-between mb-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-lg bg-tertiary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-tertiary" data-icon="security">security</span>
+</div>
+<h4 class="font-bold text-on-surface">Privacy</h4>
+</div>
+</div>
+<ul class="space-y-4">
+<li class="flex items-center justify-between group">
+<span class="text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Profile Visibility</span>
+<span class="text-xs font-bold text-primary px-3 py-1 bg-primary/5 rounded-full uppercase tracking-tighter">Contacts Only</span>
+</li>
+<li class="flex items-center justify-between group">
+<span class="text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Data Export</span>
+<span class="material-symbols-outlined text-on-surface-variant text-sm" data-icon="chevron_right">chevron_right</span>
+</li>
+<li class="flex items-center justify-between group">
+<span class="text-sm text-on-surface-variant group-hover:text-on-surface transition-colors">Two-Factor Auth</span>
+<span class="text-xs font-bold text-tertiary px-3 py-1 bg-tertiary/5 rounded-full uppercase tracking-tighter">Enabled</span>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid for Shared Files -->
+<section class="space-y-6">
+<div class="flex items-end justify-between">
+<div>
+<h3 class="font-headline font-extrabold text-3xl text-on-surface">Shared Files</h3>
+<p class="text-on-surface-variant mt-1">Recently sent and received collaborative assets</p>
+</div>
+<a href="{% url 'chat:dashboard' %}" class="text-primary font-bold text-sm flex items-center gap-2 hover:translate-x-1 transition-transform">
+                        Back to Chat <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- File Card 1: Large Featured -->
+<div class="md:col-span-2 bg-gradient-to-br from-primary to-primary-dim p-8 rounded-xl text-on-primary relative overflow-hidden group">
+<div class="absolute -right-12 -top-12 w-48 h-48 bg-white/10 rounded-full blur-2xl group-hover:scale-110 transition-transform duration-500"></div>
+<span class="material-symbols-outlined text-4xl mb-6 opacity-80" data-icon="description">description</span>
+<h4 class="text-xl font-bold mb-2">Q4 Strategic Roadmap.pdf</h4>
+<p class="text-on-primary/70 text-sm mb-6">Shared with the Board of Directors</p>
+<div class="flex items-center gap-3">
+<div class="flex -space-x-2">
+<img alt="Collaborator" class="w-8 h-8 rounded-full border-2 border-primary" data-alt="Portrait of a smiling woman with glasses in a professional bright workspace" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAw-G59ydMO2YcHvpdZ1Ufbxv3D2WyhLZXLtZm1qRsnl-Ly1B07NM-Go6i6hYiSGQMbMIOBdploieV7RmVFY7w2dViNDgKnAbsdYld1ZtFfy3T_tF7jLOM3u-xIgk6bEKIJeYmTNEwqXBO-16uNbA_8_0fQWfZMEsU6t7cwDJy70Munj-aslTHfD6p5eWMYkfuyrwxdp6b8f-TAVadiS8UYh4z0sUNzI1x0DbJQT5vgqYzopq8DWxTT4G0FT-mp2_T4Jnt3nDZ3uRg"/>
+<img alt="Collaborator" class="w-8 h-8 rounded-full border-2 border-primary" data-alt="Portrait of a focused man in a creative studio environment with soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQs4QFu2wod1B54AnMPpUI_qKrDZBkmh5XqG-n4TTrpcZo8p78__-5XmUIiMTPUoZJq2S7RyEr6YfdSHLGN3o900nyvA3VWcF9BWO1GyHwiqmIQ95m1SjaaGEr-GO5C4EqJ1rQUR0RSPxdeg3_8HEgEuT0_ExVOYc8R1BqmJQK-ZndCCkgMdgIXGSVMHkFDFDvvHpRi5yUjYeGv_lDkJLZU2cABZ6nu93lXi_MslQD6_E7djS4rxqvp-1pAephDL6YLbNmAb6AgdE"/>
+<div class="w-8 h-8 rounded-full border-2 border-primary bg-primary-container text-[10px] flex items-center justify-center font-bold">+4</div>
+</div>
+<span class="text-xs opacity-60">2 hours ago</span>
+</div>
+</div>
+<!-- File Card 2 -->
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container transition-colors group">
+<div class="w-12 h-12 rounded-lg bg-secondary/10 text-secondary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+</div>
+<h4 class="font-bold text-on-surface mb-1 truncate">UI_Kits_Final.zip</h4>
+<p class="text-xs text-on-surface-variant mb-4">42.5 MB • Received</p>
+<div class="flex items-center gap-2">
+<img alt="Sender" class="w-6 h-6 rounded-full" data-alt="Portrait of a confident professional woman with a soft background of an office interior" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDUVU8JBkePWsAFYT5gaJAp-l2XAgNVMC92WNL4fm_ZfFQmgDRYOikgk1Ohm-8nrCkYTlNkFTaDJdfxks6xu8gOtY-mKzCigYVrlX0wYZo1HXQEKsyAVZJdGHX9o_lWtNYBfhpSfgzzJa_Hu19fE7MLFcpzN4Bzfy6gzK8opZNh3lqRjpR92Tx4Pl3eWDfi2oe89ltkkskp7u2Uv9SMZ9RO4tBk3cC_-Q4X8AOCMhLpUul3QhWWcoo4mQhwSZc6POP0xHmh_GzaFas"/>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Sarah M.</span>
+</div>
+</div>
+<!-- File Card 3 -->
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container transition-colors group">
+<div class="w-12 h-12 rounded-lg bg-tertiary/10 text-tertiary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="video_library">video_library</span>
+</div>
+<h4 class="font-bold text-on-surface mb-1 truncate">Project_Teaser.mp4</h4>
+<p class="text-xs text-on-surface-variant mb-4">128 MB • Sent</p>
+<div class="flex items-center gap-2">
+<img alt="Recipient" class="w-6 h-6 rounded-full" data-alt="Portrait of a man in a smart casual outfit in a minimalist urban setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB54BTHyEh1bivMs_wuuMYwrJCbdHfty56bqTYaLxs0KXINPcF_5VdOdQEkW6dCJRfvcgboTQZWn45Gj_grUm3CUg-rTici6JSQf7u0r_szIqsB7qKWyOeE0a8Glb5VhyL__bXPRYekPY6984gLMo8r8R8GbSEeo0HMISJmlh6NZahZoZcywxy9Zv8P8JaC8wYG37n0ZQXHkSW5Ps53cqPgABmpGlsXY0R529gjU5ATK7cxWXJr-wlLkzwy9Bi4MwmqgyFXoDvo7S0"/>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Jordan K.</span>
+</div>
+</div>
+<!-- File Card 4 -->
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container transition-colors group">
+<div class="w-12 h-12 rounded-lg bg-error/10 text-error flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="table_chart">table_chart</span>
+</div>
+<h4 class="font-bold text-on-surface mb-1 truncate">Budget_Draft_v2.xlsx</h4>
+<p class="text-xs text-on-surface-variant mb-4">1.2 MB • Received</p>
+<div class="flex items-center gap-2">
+<img alt="Sender" class="w-6 h-6 rounded-full" data-alt="Close up of a creative woman with a curious expression in an artistic workspace" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDpgI5UavrhztbR0W23K8EaqlDqH0VKXr7b1BI4FlCFpV7kN8v2Ycrw3ZXMLYM4q83MW0qN_K7LPPvI2_M3g4rNZ6nqfzIMEkMho0AkN8eZfwfsSu2zMkh2qs7Kf4W3JjD_eMJc1nqw5MGj_fQZFYGQ_hQzvn4MkXj3dUwKEWFgWDLEvzy7X-zi5hSGSOQeMXtEesj0OYal66QPyeiaF9aGXzmb6ztF-xeHYuj-K8nQQ3tLpIq_2CRbg8QOVog0n935mip2eFy2yP0"/>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Elena G.</span>
+</div>
+</div>
+<!-- File Card 5 -->
+<div class="bg-surface-container-low p-6 rounded-xl hover:bg-surface-container transition-colors group">
+<div class="w-12 h-12 rounded-lg bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="folder_zip">folder_zip</span>
+</div>
+<h4 class="font-bold text-on-surface mb-1 truncate">Assets_Brand_V1.rar</h4>
+<p class="text-xs text-on-surface-variant mb-4">256 MB • Received</p>
+<div class="flex items-center gap-2">
+<img alt="Sender" class="w-6 h-6 rounded-full" data-alt="Headshot of a man with a professional look against a neutral background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDnASftNlh39oGT_F-CCF9kMyd-BlciJ5WxoNbS07W39Sxrverl1CgQcqxbLDKXQ_49ndqLC0BYK6r0zUrK1SwIIwaOkIRl7-rKOkVIhUKNaAn-2sIz0G0g2ZGZu95M2BX77syQ0r31pDRle94KYl8_Qf_cFWjjgBw0O3XEcn1Q1KODdIFeTwenzJNUbyPh1B2W1LT5MpIzY5cMlt88PqKSeBiXdg5sVLci5SxBPDTrVng06L60HymG-Aghnm9qzKt14Ycu9jgTqj4"/>
+<span class="text-[10px] font-bold text-on-surface-variant uppercase">Thomas W.</span>
+</div>
+</div>
+<!-- File Card 6 (Empty/Add) -->
+<div class="border-2 border-dashed border-outline-variant/30 p-6 rounded-xl hover:border-primary/50 transition-colors flex flex-col items-center justify-center text-center group">
+<div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center text-on-surface-variant mb-2 group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</div>
+<span class="text-xs font-bold text-on-surface-variant group-hover:text-primary transition-colors">Share New File</span>
+</div>
+</div>
+</section>
+</div>
+<!-- Footer -->
+<footer class="flex justify-center items-center gap-4 w-full mt-auto py-8 bg-transparent">
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] uppercase tracking-widest text-[#5a5781] opacity-80">Made by <span class="font-bold text-[#4052b6]">Patra</span></span>
+<div class="h-1 w-1 bg-outline-variant/30 rounded-full"></div>
+<a class="font-['Plus_Jakarta_Sans'] text-[10px] uppercase tracking-widest text-[#5a5781] hover:text-[#4052b6] transition-colors opacity-80" href="{% url 'core:landing' %}">Privacy Policy</a>
+<div class="h-1 w-1 bg-outline-variant/30 rounded-full"></div>
+<a class="font-['Plus_Jakarta_Sans'] text-[10px] uppercase tracking-widest text-[#5a5781] hover:text-[#4052b6] transition-colors opacity-80" href="{% url 'core:landing' %}">Terms of Service</a>
+<div class="h-1 w-1 bg-outline-variant/30 rounded-full"></div>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] uppercase tracking-widest text-[#5a5781] opacity-80">© 2024 Patra Connect</span>
+</footer>
+</main>
+<!-- Mobile BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 h-16 bg-surface-container-lowest glass-card flex justify-around items-center px-4 z-50 border-t border-outline-variant/10">
+<a href="{% url 'chat:dashboard' %}" class="flex flex-col items-center gap-1 text-[#5a5781]">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+</a>
+<a href="{% url 'core:landing' %}" class="flex flex-col items-center gap-1 text-[#5a5781]">
+<span class="material-symbols-outlined" data-icon="home">home</span>
+</a>
+<a href="{% url 'accounts:profile' %}" class="flex flex-col items-center gap-1 text-[#4052b6]">
+<span class="material-symbols-outlined" data-icon="account_circle" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</a>
+<a href="{% url 'accounts:logout' %}" class="flex flex-col items-center gap-1 text-[#5a5781]">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+</a>
+</nav>
+</body></html>

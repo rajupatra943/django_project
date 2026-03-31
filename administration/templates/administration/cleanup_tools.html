@@ -1,0 +1,72 @@
+{% extends 'administration/base.html' %}
+
+{% block title %}Patra Admin | Database Maintenance{% endblock %}
+{% block page_title %}Maintenance Tools{% endblock %}
+
+{% block content %}
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem;">
+    <!-- Cleanup Tools -->
+    <div class="chart-container">
+        <h3 style="margin-top: 0; font-size: 1.125rem; margin-bottom: 0.5rem;"><i data-lucide="trash-2" style="width: 18px; height: 18px; vertical-align: middle; margin-right: 0.5rem; color: var(--danger);"></i> Database Cleanup</h3>
+        <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 2rem;">Optimize database performance by removing old or unnecessary data.</p>
+        
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; border: 1px solid var(--border); border-radius: 0.75rem;">
+                <div>
+                    <div style="font-weight: 600;">Old Messages</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">Remove messages older than 30 days</div>
+                </div>
+                <button class="btn btn-outline" style="color: var(--danger);">Cleanup</button>
+            </div>
+            
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; border: 1px solid var(--border); border-radius: 0.75rem;">
+                <div>
+                    <div style="font-weight: 600;">Inactive Accounts</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">Delete users who haven't logged in for 6 months</div>
+                </div>
+                <button class="btn btn-outline" style="color: var(--danger);">Purge</button>
+            </div>
+            
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; border: 1px solid var(--border); border-radius: 0.75rem;">
+                <div>
+                    <div style="font-weight: 600;">System Logs</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">Flush moderation and action logs older than 90 days</div>
+                </div>
+                <button class="btn btn-outline" style="color: var(--danger);">Flush</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Backup & Export -->
+    <div class="chart-container">
+        <h3 style="margin-top: 0; font-size: 1.125rem; margin-bottom: 0.5rem;"><i data-lucide="download-cloud" style="width: 18px; height: 18px; vertical-align: middle; margin-right: 0.5rem; color: var(--primary);"></i> Backup & Export</h3>
+        <p style="font-size: 0.875rem; color: var(--text-muted); margin-bottom: 2rem;">Safeguard your data and export records for local analysis.</p>
+        
+        <div style="display: flex; flex-direction: column; gap: 1rem;">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; border: 1px solid var(--border); border-radius: 0.75rem;">
+                <div>
+                    <div style="font-weight: 600;">Full Database Backup</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">Generate a SQL dump of the entire database</div>
+                </div>
+                <button class="btn btn-primary"><i data-lucide="database"></i> Backup</button>
+            </div>
+            
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; border: 1px solid var(--border); border-radius: 0.75rem;">
+                <div>
+                    <div style="font-weight: 600;">User Data Export</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">Export all user profiles and details in CSV format</div>
+                </div>
+                <a href="{% url 'administration:export_users_csv' %}" class="btn btn-outline"><i data-lucide="file-text"></i> Export</a>
+            </div>
+            
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; border: 1px solid var(--border); border-radius: 0.75rem;">
+                <div>
+                    <div style="font-weight: 600;">Media Storage Audit</div>
+                    <div style="font-size: 0.75rem; color: var(--text-muted);">Check for orphan files and used storage space</div>
+                </div>
+                <button class="btn btn-outline">Audit</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

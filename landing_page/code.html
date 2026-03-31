@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patra Connect - The Ethereal Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Plus_Jakarta_Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed-dim": "#a8c4ff",
+              "tertiary-container": "#4dc9f1",
+              "on-error": "#ffefef",
+              "secondary-fixed": "#bed2ff",
+              "error-container": "#f74b6d",
+              "surface": "#f9f5ff",
+              "outline": "#75729e",
+              "inverse-primary": "#8596ff",
+              "tertiary": "#00647c",
+              "secondary": "#0058ba",
+              "surface-container-high": "#e3dfff",
+              "on-surface": "#2c2a51",
+              "secondary-container": "#bed2ff",
+              "on-tertiary-container": "#003e4e",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-fixed": "#4dc9f1",
+              "surface-container": "#e9e5ff",
+              "primary-fixed-dim": "#7a8cf3",
+              "on-primary-fixed-variant": "#001b86",
+              "surface-bright": "#f9f5ff",
+              "surface-container-low": "#f3eeff",
+              "secondary-dim": "#004da4",
+              "on-tertiary-fixed": "#002732",
+              "on-primary-fixed": "#000000",
+              "on-background": "#2c2a51",
+              "on-tertiary": "#e2f6ff",
+              "on-primary-container": "#00156e",
+              "on-surface-variant": "#5a5781",
+              "on-secondary-fixed": "#00326f",
+              "surface-variant": "#ddd9ff",
+              "surface-tint": "#4052b6",
+              "on-error-container": "#510017",
+              "inverse-surface": "#0b082f",
+              "tertiary-dim": "#00576c",
+              "background": "#f9f5ff",
+              "inverse-on-surface": "#9c98c6",
+              "primary-fixed": "#8899ff",
+              "on-tertiary-fixed-variant": "#00485a",
+              "on-secondary-fixed-variant": "#004ea5",
+              "outline-variant": "#aca8d7",
+              "surface-container-highest": "#ddd9ff",
+              "primary-dim": "#3346a9",
+              "primary": "#4052b6",
+              "error-dim": "#a70138",
+              "error": "#b41340",
+              "on-secondary-container": "#004594",
+              "surface-dim": "#d4cfff",
+              "on-primary": "#f3f1ff",
+              "primary-container": "#8899ff",
+              "tertiary-fixed-dim": "#39bce2",
+              "on-secondary": "#f0f2ff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f9f5ff; color: #2c2a51; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); }
+        .hero-gradient { background: linear-gradient(135deg, #4052b6 0%, #8899ff 100%); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface min-h-screen flex flex-col">
+<!-- TopAppBar -->
+<header class="w-full top-0 sticky z-50 bg-[#f9f5ff] dark:bg-slate-950 flex justify-between items-center px-8 h-20 w-full transition-all duration-200">
+<div class="flex items-center gap-4">
+<span class="text-2xl font-extrabold tracking-tight text-[#4052b6] dark:text-[#8899ff] font-['Manrope']">Patra Connect</span>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="text-[#4052b6] dark:text-[#8899ff] font-bold border-b-2 border-[#4052b6] font-['Manrope'] text-lg" href="#">Home</a>
+<a class="text-[#5a5781] dark:text-slate-400 hover:bg-[#f3eeff] dark:hover:bg-slate-800 transition-colors px-3 py-1 rounded-lg font-['Manrope'] text-lg" href="#">Features</a>
+<a class="text-[#5a5781] dark:text-slate-400 hover:bg-[#f3eeff] dark:hover:bg-slate-800 transition-colors px-3 py-1 rounded-lg font-['Manrope'] text-lg" href="#">Pricing</a>
+</nav>
+<div class="flex items-center gap-4">
+<div class="hidden sm:flex items-center bg-[#f3eeff] dark:bg-slate-900 rounded-full px-4 py-2">
+<span class="material-symbols-outlined text-[#5a5781] text-sm">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm ml-2 placeholder-[#5a5781] w-32 lg:w-48" placeholder="Search..." type="text"/>
+</div>
+<button class="material-symbols-outlined text-[#4052b6] p-2 hover:bg-[#f3eeff] rounded-full active:scale-95 duration-200">notifications</button>
+<button class="material-symbols-outlined text-[#4052b6] p-2 hover:bg-[#f3eeff] rounded-full active:scale-95 duration-200">settings</button>
+<div class="h-10 w-10 rounded-full bg-primary-container overflow-hidden ring-2 ring-white">
+<img alt="User profile" data-alt="Close-up professional portrait of a smiling woman with a soft blurred architectural background, warm natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDBqhG6Gg-GQge94yQrjb6jK2htdl1he7E7_QjmoQHXkb_NKALQXPnmcUlmIc5L0QoMqtk5k5SvqaYSjri4QFHzlsYbhyZfj7w8Yp3wcz40vD4g_R4bdbisLKZY-2-iQOo-cUqrAscM0zI5R1mZ09P5B3yJvNH91sScfPxB59-o2ry2PrsXy23wuAmwSpyMvTryOogqFbH8Oh07EeOicaueKTyCyt9QEiY2BPhHw9ORa94NiNwJL609JfSRAtOC46QzTsnHSlT2Vc0"/>
+</div>
+</div>
+</header>
+<main class="flex-grow">
+<!-- Hero Section -->
+<section class="relative px-8 pt-24 pb-32 overflow-hidden">
+<div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-16 items-center">
+<div class="relative z-10">
+<h1 class="font-headline font-extrabold text-7xl lg:text-8xl leading-tight tracking-tighter text-on-surface mb-6">
+                        Connect <span class="text-primary italic">instantly</span>,<br/>share everything.
+                    </h1>
+<p class="font-body text-lg lg:text-xl text-on-surface-variant mb-10 max-w-xl leading-relaxed">
+                        A modern, secure, and intuitive chat platform built for seamless communication. Experience the ethereal workspace where productivity meets peace.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="px-8 py-4 hero-gradient text-on-primary font-bold rounded-xl shadow-lg hover:brightness-110 active:scale-95 transition-all text-lg">
+                            Get Started
+                        </button>
+<button class="px-8 py-4 bg-surface-container-highest text-primary font-bold rounded-xl hover:bg-surface-container-high active:scale-95 transition-all text-lg">
+                            Watch Demo
+                        </button>
+</div>
+</div>
+<div class="relative group">
+<div class="absolute -inset-4 hero-gradient opacity-20 blur-3xl rounded-full group-hover:opacity-30 transition-opacity"></div>
+<div class="relative rounded-3xl overflow-hidden shadow-2xl glass-panel border border-white/20 p-4">
+<img alt="Dashboard Preview" class="rounded-2xl w-full h-auto object-cover" data-alt="Clean minimalist software dashboard interface showing chat threads and file folders on a sleek laptop screen, soft purple studio lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUF6zAoZe6HshD3zNfLVFV44lKVpIqWF528tfxOK_O6X81OPD--blxW5q2T5P2dcaq5NoSzG55obiuKWPGfuimGnzX8KOEK0fyIYvr1wk0N9rYT1DHZmIbh3rCjo0BUfRqnXAM01KcQa1-ofvirmUtVBlkS5tFqsRPCfaJYpw-NI2gQ1uoL4rKg6hSjcF9P0e_q8TNqEgwZ0_oAP93w8KdwK5VsBNnuPjc1qKBoN18gCo7pbMR4fV8e0IFK0fVcWNaADsVPnxdFbM"/>
+<!-- Floating Glass Card -->
+<div class="absolute bottom-10 -left-8 glass-panel p-6 rounded-2xl shadow-xl border border-white/40 max-w-[240px]">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary bg-primary-container/30 p-2 rounded-lg" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<span class="font-bold text-on-surface">Real-time Sync</span>
+</div>
+<p class="text-xs text-on-surface-variant">Messages delivered in under 20ms worldwide.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="px-8 py-24 bg-surface-container-low">
+<div class="max-w-7xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+<div>
+<h2 class="font-headline font-bold text-4xl text-on-surface">Precision Tools for Professionals</h2>
+<p class="text-on-surface-variant mt-2">Elevating communication through thoughtful design.</p>
+</div>
+<div class="h-[2px] flex-grow mx-8 bg-gradient-to-r from-primary to-transparent opacity-20 hidden md:block"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6 h-auto md:h-[600px]">
+<!-- Main Feature: File Sharing -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-3xl p-10 flex flex-col justify-between group overflow-hidden relative border border-outline-variant/10">
+<div class="relative z-10">
+<span class="inline-block px-4 py-1 bg-tertiary-container/20 text-tertiary rounded-full text-xs font-bold uppercase tracking-widest mb-4">Storage</span>
+<h3 class="text-3xl font-bold mb-4">Unlimited File Sharing</h3>
+<p class="text-on-surface-variant max-w-md">Drag, drop, and deploy. Share everything from high-res assets to secure documents with zero compression.</p>
+</div>
+<div class="mt-8 relative h-48 md:h-64">
+<img alt="Files Visualization" class="absolute inset-0 w-full h-full object-cover rounded-2xl transform group-hover:scale-105 transition-transform duration-700" data-alt="Close-up of minimalist folder icons and digital file list with soft lavender shadows and clean typography" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtC8jovPvplmQzopo5WlKSa0f39iHSe0mSLtpneFFpDX-lhILeByclo5m75GT4avC9Lc3tCjqhHk8lHcPrng5b3G3WczVwVXKZDd3ZKt7bDkUEbxF29l-ddCAthdtmcDpb4NYRhd4r1KhzzK6Rgoggj1FiEgWbmhTNHYHiNRIv5yKO9uB_bj60NkiUDJISAREpySxV2kpoR16XY7csKQJqZIZBJZrfeEYjHkp-2ZfeLMLlcfGTvTsQsE7wWxL6e9uI2Jk4U-COH00"/>
+</div>
+</div>
+<!-- Instant Messaging -->
+<div class="md:col-span-4 bg-primary text-on-primary rounded-3xl p-10 flex flex-col justify-between hover:shadow-2xl transition-all duration-300">
+<div class="bg-primary-container/20 w-12 h-12 rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">chat</span>
+</div>
+<div>
+<h3 class="text-2xl font-bold mb-3">Ethereal Messaging</h3>
+<p class="text-on-primary/80 text-sm leading-relaxed mb-6">Experience zero-lag communication with our custom-built threading system designed for deep focus work.</p>
+<div class="flex -space-x-3">
+<img alt="User" class="w-10 h-10 rounded-full border-2 border-primary" data-alt="Avatar of a woman with vibrant hair color and energetic expression" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUluuwqknZRR4__AkeApGsfQ0Mqe3FDckVsYLIUIptoNxN2JujSQiutUuU6fcKtQUUpuTbU3IP_mV7HeaPAzkVMzDN2mXsXp3yy65mV7ke2P-npAwMG0dWFpf9QIfVRqImrlLB6KYFoAf6K4Wh3_b7oLSsEHMXorbPdAfN2WqQ8Cz_pU3zHGvBCd_3Qejz_9-KdnVpFgQyDh7Eib_3AbpRYwp9mjyknWL1geQrCnZwxrLV6WhPYPZlyi5goKCRlzt_TYsKaLzhuzc"/>
+<img alt="User" class="w-10 h-10 rounded-full border-2 border-primary" data-alt="Avatar of a man with spectacles and a calm professional look" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtLpAUsDzYbyIm0OOGMVrRmGFFr2X50syX7eP8WTLhKsF_xUQkJa4OkV3ec4eyLc13FZEA8UxlzQur7eB2h83liGU4p9kWOEPHtoNHJllvFHkCFdlF4lOqPa3UiCifiYtD-FW7PavbPbF6vJSARbFno7HCZVvflWrw4524kesnMaut7Zlg0tOrTVjy9IdzwmxXlqGegDtG20sYOjvYB_dHbsOd3EWyuY2oEgraFrrcRPZkRpdtEkSMw3OQFpATNG3_mqBwqiPZFzE"/>
+<div class="w-10 h-10 rounded-full border-2 border-primary bg-secondary-fixed flex items-center justify-center text-xs font-bold text-on-secondary-fixed">+12</div>
+</div>
+</div>
+</div>
+<!-- Security Small Card -->
+<div class="md:col-span-4 bg-surface-container-high rounded-3xl p-8 flex items-center gap-6 group hover:bg-surface-variant transition-colors">
+<div class="flex-shrink-0 bg-white p-4 rounded-2xl shadow-sm group-hover:-translate-y-1 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">verified_user</span>
+</div>
+<div>
+<h4 class="font-bold text-lg">End-to-End Encryption</h4>
+<p class="text-xs text-on-surface-variant">Your privacy is not a feature, it's our core.</p>
+</div>
+</div>
+<!-- Global Reach Card -->
+<div class="md:col-span-8 bg-secondary-container/30 rounded-3xl p-8 border border-secondary-fixed/50 flex items-center justify-between overflow-hidden relative">
+<div class="relative z-10">
+<h4 class="font-bold text-2xl text-on-secondary-container">Global Network</h4>
+<p class="text-sm text-on-secondary-container/70 max-w-sm mt-1">Connect with anyone, anywhere. Optimized for low bandwidth and high security across 140+ countries.</p>
+</div>
+<div class="absolute right-0 top-0 bottom-0 w-1/3 opacity-20">
+<span class="material-symbols-outlined text-[12rem] -mr-12 -mt-4 rotate-12 text-secondary">public</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="px-8 py-32 bg-surface">
+<div class="max-w-4xl mx-auto text-center">
+<h2 class="font-headline font-extrabold text-5xl md:text-6xl mb-8 tracking-tight">Ready to transform your<br/><span class="text-primary">team synergy?</span></h2>
+<div class="p-1 bg-surface-container rounded-2xl flex flex-col sm:flex-row max-w-md mx-auto mb-10 overflow-hidden shadow-inner">
+<input class="flex-grow bg-transparent border-none px-6 py-4 focus:ring-0 font-body" placeholder="Enter your work email" type="email"/>
+<button class="hero-gradient text-on-primary font-bold px-8 py-4 rounded-xl m-1 whitespace-nowrap active:scale-95 transition-all">Join Early Access</button>
+</div>
+<div class="flex items-center justify-center gap-8 text-on-surface-variant opacity-60 grayscale hover:grayscale-0 transition-all">
+<span class="font-bold text-xl tracking-tighter">TECHCORP</span>
+<span class="font-bold text-xl tracking-tighter">NOVA</span>
+<span class="font-bold text-xl tracking-tighter">LUMINA</span>
+<span class="font-bold text-xl tracking-tighter">SPHERE</span>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-transparent w-full mt-auto py-8">
+<div class="container mx-auto px-8">
+<div class="flex flex-col md:flex-row justify-between items-center gap-6 border-t border-surface-container pt-8">
+<div class="flex items-center gap-6 flex-wrap justify-center">
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] uppercase tracking-widest text-[#5a5781] hover:text-[#4052b6] cursor-pointer opacity-80 transition-all">Privacy Policy</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] uppercase tracking-widest text-[#5a5781] hover:text-[#4052b6] cursor-pointer opacity-80 transition-all">Terms of Service</span>
+</div>
+<div class="flex flex-col items-center">
+<p class="font-['Plus_Jakarta_Sans'] text-[10px] uppercase tracking-widest text-[#5a5781] mb-1">Made by <span class="font-bold text-[#4052b6]">Patra</span></p>
+<p class="font-['Plus_Jakarta_Sans'] text-[8px] text-[#5a5781] opacity-50">© 2024 Patra Connect Ecosystem</p>
+</div>
+<div class="flex gap-4">
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-[#4052b6] hover:bg-primary-container hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-lg">language</span>
+</button>
+<button class="w-8 h-8 rounded-full bg-surface-container flex items-center justify-center text-[#4052b6] hover:bg-primary-container hover:text-on-primary transition-all">
+<span class="material-symbols-outlined text-lg">hub</span>
+</button>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

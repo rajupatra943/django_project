@@ -1,0 +1,60 @@
+{% extends 'administration/base.html' %}
+
+{% block title %}Patra Admin | Site Settings{% endblock %}
+{% block page_title %}Site Settings{% endblock %}
+
+{% block content %}
+<form action="{% url 'administration:site_settings' %}" method="POST" enctype="multipart/form-data" class="chart-container" style="max-width: 800px;">
+    {% csrf_token %}
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 2rem;">
+        <div>
+            <label style="display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem;">Website Name</label>
+            <input type="text" name="site_name" value="{{ settings.site_name }}" style="width: 100%; border: 1px solid var(--border); border-radius: 0.5rem; background-color: var(--bg-dark); color: var(--text-main); padding: 0.75rem 1rem;">
+        </div>
+        <div>
+            <label style="display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem;">Site Logo</label>
+            <input type="file" name="site_logo" style="width: 100%; color: var(--text-muted);">
+            {% if settings.site_logo %}
+            <div style="margin-top: 0.5rem;">
+                <img src="{{ settings.site_logo.url }}" style="height: 32px; border-radius: 4px;" alt="">
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 1.5rem; margin-bottom: 2rem;">
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; border: 1px solid var(--border); border-radius: 0.75rem;">
+            <div>
+                <div style="font-weight: 600;">Enable Registrations</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Allow new users to sign up to the platform</div>
+            </div>
+            <input type="checkbox" name="registrations_enabled" {% if settings.registrations_enabled %}checked{% endif %} style="width: 1.25rem; height: 1.25rem;">
+        </div>
+
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; border: 1px solid var(--border); border-radius: 0.75rem;">
+            <div>
+                <div style="font-weight: 600;">AI Content Moderation</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Automatically flag abusive or inappropriate content</div>
+            </div>
+            <input type="checkbox" name="ai_moderation_enabled" {% if settings.ai_moderation_enabled %}checked{% endif %} style="width: 1.25rem; height: 1.25rem;">
+        </div>
+        
+        <div style="display: flex; align-items: center; justify-content: space-between; padding: 1rem; border: 1px solid var(--border); border-radius: 0.75rem;">
+            <div>
+                <div style="font-weight: 600;">Maintenance Mode</div>
+                <div style="font-size: 0.75rem; color: var(--text-muted);">Restrict access to the site for maintenance</div>
+            </div>
+            <input type="checkbox" name="maintenance_mode" {% if settings.maintenance_mode %}checked{% endif %} style="width: 1.25rem; height: 1.25rem;">
+        </div>
+    </div>
+
+    <div style="margin-bottom: 2rem;">
+        <label style="display: block; font-size: 0.875rem; font-weight: 500; margin-bottom: 0.5rem;">Chat Rules & Guidelines</label>
+        <textarea name="chat_rules" rows="6" style="width: 100%; border: 1px solid var(--border); border-radius: 0.5rem; background-color: var(--bg-dark); color: var(--text-main); padding: 0.75rem 1rem; font-family: inherit;">{{ settings.chat_rules }}</textarea>
+    </div>
+
+    <div style="display: flex; justify-content: flex-end; gap: 1rem;">
+        <button type="submit" class="btn btn-primary" style="padding-left: 2rem; padding-right: 2rem;">Save Settings</button>
+    </div>
+</form>
+{% endblock %}

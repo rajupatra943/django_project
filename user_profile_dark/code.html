@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>User Profile | Patra Connect</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-dim": "#060e20",
+                        "on-background": "#dee5ff",
+                        "tertiary-dim": "#ef84cd",
+                        "primary-fixed": "#8d98ff",
+                        "secondary-container": "#44359e",
+                        "on-secondary-fixed-variant": "#4e40a9",
+                        "surface-container-low": "#091328",
+                        "on-primary": "#101b8b",
+                        "surface-container-lowest": "#000000",
+                        "secondary-fixed": "#d3ccff",
+                        "on-tertiary": "#70175c",
+                        "tertiary-container": "#ff91db",
+                        "on-secondary": "#1c0071",
+                        "outline-variant": "#40485d",
+                        "on-error-container": "#ffb2b9",
+                        "on-error": "#490013",
+                        "surface-container": "#0f1930",
+                        "error-dim": "#d73357",
+                        "surface-variant": "#192540",
+                        "on-primary-fixed": "#000000",
+                        "on-secondary-fixed": "#311e8b",
+                        "on-surface-variant": "#a3aac4",
+                        "secondary-fixed-dim": "#c4bcff",
+                        "tertiary-fixed-dim": "#ef84cd",
+                        "error-container": "#a70138",
+                        "on-secondary-container": "#d2caff",
+                        "inverse-on-surface": "#4d556b",
+                        "on-surface": "#dee5ff",
+                        "primary": "#9fa7ff",
+                        "on-tertiary-fixed-variant": "#6f165b",
+                        "secondary": "#9d90fd",
+                        "tertiary": "#ffa9e0",
+                        "on-tertiary-container": "#640951",
+                        "surface-container-high": "#141f38",
+                        "primary-fixed-dim": "#7f8af6",
+                        "background": "#060e20",
+                        "outline": "#6d758c",
+                        "inverse-surface": "#faf8ff",
+                        "primary-container": "#8d98ff",
+                        "primary-dim": "#8a95ff",
+                        "surface-tint": "#9fa7ff",
+                        "on-primary-fixed-variant": "#0c1889",
+                        "inverse-primary": "#4954bc",
+                        "error": "#ff6e84",
+                        "on-tertiary-fixed": "#3f0032",
+                        "secondary-dim": "#9d90fd",
+                        "tertiary-fixed": "#ff91db",
+                        "on-primary-container": "#000a7b",
+                        "surface-bright": "#1f2b49",
+                        "surface": "#060e20",
+                        "surface-container-highest": "#192540"
+                    },
+                    fontFamily: {
+                        "headline": ["Manrope"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            backdrop-filter: blur(20px);
+            background: rgba(25, 37, 64, 0.6);
+        }
+        .primary-gradient {
+            background: linear-gradient(135deg, #9fa7ff 0%, #8d98ff 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/30">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-50 bg-[#060e20] text-[#9fa7ff] font-['Manrope'] font-bold tracking-tight shadow-2xl shadow-black/40 h-20 flex justify-between items-center px-8">
+<div class="text-2xl font-black text-[#9fa7ff] tracking-tighter">Patra Connect</div>
+<div class="flex items-center gap-6">
+<div class="hidden md:flex gap-8 text-sm">
+<a class="text-[#a3aac4] hover:text-[#9fa7ff] transition-colors duration-300" href="#">Dashboard</a>
+<a class="text-[#a3aac4] hover:text-[#9fa7ff] transition-colors duration-300" href="#">Projects</a>
+<a class="text-[#9fa7ff] font-bold" href="#">Profile</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-[#a3aac4] hover:text-[#9fa7ff] active:scale-95 duration-200">notifications</button>
+<button class="material-symbols-outlined text-[#a3aac4] hover:text-[#9fa7ff] active:scale-95 duration-200">settings</button>
+<div class="h-10 w-10 rounded-full bg-surface-container-highest flex items-center justify-center overflow-hidden border border-outline-variant/15">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Close up portrait of a young professional man with dark hair and a confident expression in a moody studio setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCGGfPSmNhjJfE2G2IZjCcIVnRGVpBKlliAGlUECfxJ9hwb-0C_ILx7nFtE2k_HRj-Web7UkWvj_vV4raaaLPNvSqRx6xxTrXA_tIo5U93hf5J7_4OV4IS12UYdBUqEDIPne_5A8zdT9XzLI3RhjWztiJhXpdmmzMqPcxPBPcVQtbCIegaq7l3WLhRlbaxQXBG2lmJZ3S-s8lBTBZuTWU0kOXGwp2v-IPpeRWoGErBAXSbn6vfBov1M1NaOODnoZgkwhW8onh8DdO4"/>
+</div>
+</div>
+</div>
+</header>
+<!-- SideNavBar (Hidden on Mobile) -->
+<aside class="hidden md:flex flex-col h-screen w-72 left-0 top-0 fixed bg-[#0f1930] text-[#9fa7ff] font-['Plus_Jakarta_Sans'] text-sm font-medium shadow-[10px_0_30px_rgba(0,0,0,0.3)] py-8 z-40">
+<div class="px-8 mb-12">
+<div class="text-xl font-bold text-[#9fa7ff]">Patra Connect</div>
+<div class="text-xs text-[#a3aac4] opacity-60 uppercase tracking-widest mt-1">Workspace</div>
+</div>
+<nav class="flex-grow">
+<a class="flex items-center gap-4 px-6 py-4 text-[#a3aac4] hover:bg-[#192540] hover:text-[#dee5ff] transition-all duration-200 active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span> Dashboard
+            </a>
+<a class="flex items-center gap-4 px-6 py-4 text-[#a3aac4] hover:bg-[#192540] hover:text-[#dee5ff] transition-all duration-200 active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="insights">insights</span> Analytics
+            </a>
+<a class="flex items-center gap-4 px-6 py-4 text-[#a3aac4] hover:bg-[#192540] hover:text-[#dee5ff] transition-all duration-200 active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span> Team
+            </a>
+<a class="flex items-center gap-4 px-6 py-4 text-[#a3aac4] hover:bg-[#192540] hover:text-[#dee5ff] transition-all duration-200 active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span> Projects
+            </a>
+<a class="flex items-center gap-4 px-6 py-4 text-[#a3aac4] hover:bg-[#192540] hover:text-[#dee5ff] transition-all duration-200 active:translate-x-1 duration-150" href="#">
+<span class="material-symbols-outlined" data-icon="chat_bubble">chat_bubble</span> Messages
+            </a>
+</nav>
+<div class="mt-auto px-6 space-y-4">
+<button class="w-full py-3 px-4 rounded-lg bg-[#9fa7ff] text-[#101b8b] font-bold text-center active:scale-95 transition-transform">New Project</button>
+<div class="pt-6 border-t border-[#40485d]/15 space-y-2">
+<a class="flex items-center gap-4 px-2 py-2 text-[#a3aac4] hover:text-[#9fa7ff]" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="help_outline">help_outline</span> Help
+                </a>
+<a class="flex items-center gap-4 px-2 py-2 text-[#a3aac4] hover:text-[#9fa7ff]" href="#">
+<span class="material-symbols-outlined text-lg" data-icon="logout">logout</span> Logout
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="md:pl-72 pt-20 min-h-screen">
+<div class="max-w-7xl mx-auto p-8 lg:p-12">
+<!-- Hero Profile Section (Asymmetric Editorial Layout) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end mb-20">
+<div class="lg:col-span-8">
+<h2 class="text-primary text-xs font-bold uppercase tracking-[0.3em] mb-4">Account Profile</h2>
+<h1 class="font-headline text-5xl md:text-7xl font-extrabold tracking-tighter text-on-surface mb-6 leading-none">
+                        Julian <span class="text-primary-dim italic">Vercetti</span>
+</h1>
+<p class="text-on-surface-variant text-lg max-w-2xl leading-relaxed">
+                        Senior Product Designer specializing in atmospheric dark-mode interfaces and computational geometry. Lead contributor to the Indigo Pulse Framework.
+                    </p>
+</div>
+<div class="lg:col-span-4 flex justify-start lg:justify-end">
+<div class="relative group">
+<div class="absolute -inset-4 bg-primary/20 blur-3xl opacity-50 group-hover:opacity-70 transition-opacity"></div>
+<div class="relative h-64 w-64 rounded-xl overflow-hidden shadow-2xl shadow-black/60">
+<img alt="Profile" class="w-full h-full object-cover" data-alt="Artistic high-contrast portrait of a man in deep shadow with soft blue light catching the side of his face" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBIqpekwLWBndySucx9vYa3lih1_5awnVIi-RpmnPgYB3jvvnS0J-Z1xnbxC1v6j2s0g9N9V4S8G1GXSLE7NqzVJH7noj5YyEwUDj6-lk0vINOdN8mduIhLsGuNuBUOGQT7TehRtNaCl9XZdxevi2wSYP9jiaK3mxgouRpJE6X9quxll9fdbk1pgNoHYS69ZAzIpVaBzdIT3PJ1jJUGkJB5aQIlm3ZpmSlXynJM3NAFEiIK9f_KiW1_nZxQzo90dgf_ybpttFWHarY"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats & Files Grid (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-4 lg:grid-cols-6 gap-6 mb-12">
+<!-- Large File Focus -->
+<div class="md:col-span-2 lg:col-span-3 row-span-2 bg-surface-container rounded-xl p-8 flex flex-col justify-between border border-outline-variant/10 group hover:bg-surface-container-high transition-colors">
+<div>
+<div class="flex justify-between items-start mb-8">
+<span class="material-symbols-outlined text-4xl text-primary" data-icon="cloud_done">cloud_done</span>
+<span class="text-[10px] uppercase font-bold tracking-widest text-on-surface-variant bg-surface-variant px-3 py-1 rounded-full">Shared Space</span>
+</div>
+<h3 class="font-headline text-2xl font-bold mb-2">Design System Alpha</h3>
+<p class="text-on-surface-variant text-sm">Updated 2 hours ago • 142.5 MB</p>
+</div>
+<div class="mt-12 flex gap-4">
+<button class="flex-1 py-3 bg-primary text-on-primary font-bold rounded hover:shadow-lg hover:shadow-primary/20 transition-all">Download</button>
+<button class="px-4 py-3 border border-outline-variant/20 rounded hover:bg-surface-variant transition-colors"><span class="material-symbols-outlined">share</span></button>
+</div>
+</div>
+<!-- Stats Cards -->
+<div class="md:col-span-2 lg:col-span-1 bg-surface-container-low rounded-xl p-6 border border-outline-variant/10">
+<p class="text-on-surface-variant text-xs uppercase font-bold tracking-widest mb-4">Projects</p>
+<p class="text-4xl font-headline font-extrabold text-primary">24</p>
+</div>
+<div class="md:col-span-2 lg:col-span-1 bg-surface-container-low rounded-xl p-6 border border-outline-variant/10">
+<p class="text-on-surface-variant text-xs uppercase font-bold tracking-widest mb-4">Storage</p>
+<p class="text-4xl font-headline font-extrabold text-secondary">82%</p>
+</div>
+<div class="md:col-span-2 lg:col-span-1 bg-surface-container-low rounded-xl p-6 border border-outline-variant/10">
+<p class="text-on-surface-variant text-xs uppercase font-bold tracking-widest mb-4">Activity</p>
+<p class="text-4xl font-headline font-extrabold text-tertiary">9+</p>
+</div>
+<div class="md:col-span-2 lg:col-span-1 bg-surface-container-low rounded-xl p-6 border border-outline-variant/10">
+<p class="text-on-surface-variant text-xs uppercase font-bold tracking-widest mb-4">Files</p>
+<p class="text-4xl font-headline font-extrabold text-primary-fixed">1.2k</p>
+</div>
+<!-- Shared Files List -->
+<div class="md:col-span-4 lg:col-span-3 bg-surface-container-lowest rounded-xl p-8 border border-outline-variant/10">
+<div class="flex justify-between items-center mb-8">
+<h3 class="font-headline font-bold text-xl">Recent Shared Files</h3>
+<button class="text-primary text-xs font-bold uppercase tracking-widest">View All</button>
+</div>
+<div class="space-y-6">
+<div class="flex items-center gap-4 group">
+<div class="h-12 w-12 rounded bg-surface-container-high flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div class="flex-grow">
+<p class="text-sm font-semibold">Q4_Strategy_Roadmap.pdf</p>
+<p class="text-xs text-on-surface-variant">Shared with Team Apollo • 4.2 MB</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface">more_vert</span>
+</div>
+<div class="flex items-center gap-4 group">
+<div class="h-12 w-12 rounded bg-surface-container-high flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+</div>
+<div class="flex-grow">
+<p class="text-sm font-semibold">Brand_Guidelines_V2.fig</p>
+<p class="text-xs text-on-surface-variant">Shared with Design Dept • 28.9 MB</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface">more_vert</span>
+</div>
+<div class="flex items-center gap-4 group">
+<div class="h-12 w-12 rounded bg-surface-container-high flex items-center justify-center text-tertiary group-hover:bg-tertiary group-hover:text-on-tertiary transition-colors">
+<span class="material-symbols-outlined" data-icon="video_library">video_library</span>
+</div>
+<div class="flex-grow">
+<p class="text-sm font-semibold">Product_Demo_Final.mp4</p>
+<p class="text-xs text-on-surface-variant">Shared with Stakeholders • 112 MB</p>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer hover:text-on-surface">more_vert</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Profile Settings Preview -->
+<section class="mt-20">
+<div class="flex flex-col lg:flex-row gap-12">
+<div class="lg:w-1/3">
+<h2 class="font-headline text-3xl font-bold mb-4">Configuration</h2>
+<p class="text-on-surface-variant leading-relaxed">Customize your ethereal workspace. Manage your security tokens, API integrations, and visual preferences.</p>
+</div>
+<div class="lg:w-2/3 grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="p-8 rounded-xl bg-surface-container-low border border-outline-variant/10 hover:border-primary/30 transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full bg-secondary-container/20 flex items-center justify-center text-secondary mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="shield">shield</span>
+</div>
+<h4 class="font-bold mb-2">Security &amp; Identity</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Manage biometric access and multi-factor authentication protocols.</p>
+</div>
+<div class="p-8 rounded-xl bg-surface-container-low border border-outline-variant/10 hover:border-primary/30 transition-colors cursor-pointer group">
+<div class="w-10 h-10 rounded-full bg-primary-container/20 flex items-center justify-center text-primary mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" data-icon="integration_instructions">integration_instructions</span>
+</div>
+<h4 class="font-bold mb-2">Connected Apps</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">View and manage 3rd party API permissions and webhooks.</p>
+</div>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-[#060e20] w-full py-12 border-t border-[#40485d]/15">
+<div class="flex flex-col items-center gap-8 px-12 max-w-7xl mx-auto">
+<div class="text-lg font-bold text-[#dee5ff]">Patra Connect</div>
+<nav class="flex flex-wrap justify-center gap-8">
+<a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#a3aac4] hover:text-[#9fa7ff] transition-colors" href="#">Privacy Policy</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#a3aac4] hover:text-[#9fa7ff] transition-colors" href="#">Terms of Service</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#a3aac4] hover:text-[#9fa7ff] transition-colors" href="#">Support</a>
+<a class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#a3aac4] hover:text-[#9fa7ff] transition-colors" href="#">API Docs</a>
+</nav>
+<p class="font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest text-[#a3aac4]">© 2024 Patra Connect. All rights reserved.</p>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full glass-panel border-t border-outline-variant/15 flex justify-around items-center py-4 px-2 z-50">
+<button class="flex flex-col items-center gap-1 text-[#a3aac4]">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Dash</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#a3aac4]">
+<span class="material-symbols-outlined" data-icon="folder">folder</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Files</span>
+</button>
+<button class="bg-primary text-on-primary w-12 h-12 rounded-full flex items-center justify-center -mt-8 shadow-xl shadow-primary/40 active:scale-90 transition-transform">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#a3aac4]">
+<span class="material-symbols-outlined" data-icon="chat">chat</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Inbox</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-[#9fa7ff]">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="text-[10px] font-bold uppercase tracking-tighter">Profile</span>
+</button>
+</nav>
+</body></html>

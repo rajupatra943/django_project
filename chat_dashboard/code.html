@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patra Connect | The Ethereal Workspace</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "secondary-fixed-dim": "#a8c4ff",
+              "tertiary-container": "#4dc9f1",
+              "on-error": "#ffefef",
+              "secondary-fixed": "#bed2ff",
+              "error-container": "#f74b6d",
+              "surface": "#f9f5ff",
+              "outline": "#75729e",
+              "inverse-primary": "#8596ff",
+              "tertiary": "#00647c",
+              "secondary": "#0058ba",
+              "surface-container-high": "#e3dfff",
+              "on-surface": "#2c2a51",
+              "secondary-container": "#bed2ff",
+              "on-tertiary-container": "#003e4e",
+              "surface-container-lowest": "#ffffff",
+              "tertiary-fixed": "#4dc9f1",
+              "surface-container": "#e9e5ff",
+              "primary-fixed-dim": "#7a8cf3",
+              "on-primary-fixed-variant": "#001b86",
+              "surface-bright": "#f9f5ff",
+              "surface-container-low": "#f3eeff",
+              "secondary-dim": "#004da4",
+              "on-tertiary-fixed": "#002732",
+              "on-primary-fixed": "#000000",
+              "on-background": "#2c2a51",
+              "on-tertiary": "#e2f6ff",
+              "on-primary-container": "#00156e",
+              "on-surface-variant": "#5a5781",
+              "on-secondary-fixed": "#00326f",
+              "surface-variant": "#ddd9ff",
+              "surface-tint": "#4052b6",
+              "on-error-container": "#510017",
+              "inverse-surface": "#0b082f",
+              "tertiary-dim": "#00576c",
+              "background": "#f9f5ff",
+              "inverse-on-surface": "#9c98c6",
+              "primary-fixed": "#8899ff",
+              "on-tertiary-fixed-variant": "#00485a",
+              "on-secondary-fixed-variant": "#004ea5",
+              "outline-variant": "#aca8d7",
+              "surface-container-highest": "#ddd9ff",
+              "primary-dim": "#3346a9",
+              "primary": "#4052b6",
+              "error-dim": "#a70138",
+              "error": "#b41340",
+              "on-secondary-container": "#004594",
+              "surface-dim": "#d4cfff",
+              "on-primary": "#f3f1ff",
+              "primary-container": "#8899ff",
+              "tertiary-fixed-dim": "#39bce2",
+              "on-secondary": "#f0f2ff"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .connection-thread {
+            background: linear-gradient(to bottom, #0058ba, #00647c);
+            width: 2px;
+            margin-left: 1.25rem;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface flex h-screen overflow-hidden">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-72 left-0 sticky bg-[#f3eeff] dark:bg-slate-900 flex flex-col p-6 gap-y-4">
+<div class="flex items-center gap-3 mb-6">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+</div>
+<div>
+<h1 class="font-['Manrope'] font-bold text-[#4052b6] leading-tight">Patra Connect</h1>
+<p class="text-[10px] uppercase tracking-widest text-on-surface-variant font-medium">The Ethereal Workspace</p>
+</div>
+</div>
+<button class="w-full py-3 px-4 bg-primary text-on-primary rounded-xl font-semibold flex items-center justify-center gap-2 transition-all active:scale-95 duration-200 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-sm" data-icon="add">add</span>
+            New Message
+        </button>
+<nav class="flex-1 mt-4 space-y-1">
+<div class="bg-[#ffffff] dark:bg-slate-800 text-[#4052b6] dark:text-[#8899ff] rounded-xl shadow-sm flex items-center gap-3 px-4 py-3 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="chat" style="font-variation-settings: 'FILL' 1;">chat</span>
+<span class="font-medium text-sm">Messages</span>
+</div>
+<div class="text-[#5a5781] dark:text-slate-400 hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 rounded-xl flex items-center gap-3 px-4 py-3 cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="folder_shared">folder_shared</span>
+<span class="font-medium text-sm">Files</span>
+</div>
+<div class="text-[#5a5781] dark:text-slate-400 hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 rounded-xl flex items-center gap-3 px-4 py-3 cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-medium text-sm">Contacts</span>
+</div>
+<div class="text-[#5a5781] dark:text-slate-400 hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 rounded-xl flex items-center gap-3 px-4 py-3 cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="font-medium text-sm">Channels</span>
+</div>
+</nav>
+<div class="mt-auto pt-4 border-t border-outline-variant/10">
+<div class="text-[#5a5781] dark:text-slate-400 hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 rounded-xl flex items-center gap-3 px-4 py-2 cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined text-xl" data-icon="help">help</span>
+<span class="font-medium text-xs">Help</span>
+</div>
+<div class="text-[#5a5781] dark:text-slate-400 hover:bg-[#ffffff]/50 dark:hover:bg-slate-800/50 rounded-xl flex items-center gap-3 px-4 py-2 cursor-pointer transition-all duration-300">
+<span class="material-symbols-outlined text-xl" data-icon="archive">archive</span>
+<span class="font-medium text-xs">Archive</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col relative">
+<!-- TopAppBar Component -->
+<header class="w-full top-0 sticky bg-[#f9f5ff] dark:bg-slate-950 flex justify-between items-center px-8 h-20 w-full z-10">
+<div class="flex items-center gap-4">
+<div class="relative">
+<img alt="Contact Avatar" class="w-12 h-12 rounded-xl object-cover" data-alt="Close-up portrait of a professional man with a kind smile, clean office background, soft natural lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAYNryzTcpO_5SacxlDUvbLKSmtfgzEanILIBr2mywPniBbdKjmN7VxBGDjdSDIZQZoQJwiGN46P4fI1FWZmrDCnj-AdqRhMhukwh3yE3uSu9x0LdBsGPNzfN9l06dKQVekIoheT5v3xwUuru16uvKRDCXNRjpswj7avp8AvkyDI9g1nCjsi19GxOgym8BnT22WCyt3HlREiQv72xI-YQS_LTFQ-UVqolvBkRw-UlsQwav4LQWBkAUKgt9CfWucm8Zc37gVXAAXePE"/>
+<span class="absolute -bottom-1 -right-1 w-4 h-4 bg-tertiary border-2 border-surface rounded-full"></span>
+</div>
+<div>
+<h2 class="font-headline font-bold text-lg text-on-surface tracking-tight">Julian Vance</h2>
+<p class="text-xs text-on-surface-variant flex items-center gap-1">
+                        Active now <span class="w-1.5 h-1.5 bg-tertiary rounded-full"></span>
+</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<div class="relative group">
+<span class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-[#f3eeff] rounded-xl cursor-pointer transition-colors" data-icon="search">search</span>
+</div>
+<span class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-[#f3eeff] rounded-xl cursor-pointer transition-colors" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined p-2 text-on-surface-variant hover:bg-[#f3eeff] rounded-xl cursor-pointer transition-colors" data-icon="settings">settings</span>
+<div class="ml-4 w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center overflow-hidden border-2 border-primary-container">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Headshot of a confident woman with curly hair, vibrant purple background, professional lighting, editorial style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDlxcqfsNlh1rwmRdTDeBCfxrMYmOs_Q1YbRM3ICXTeTuNu03YrGdm3RxjLU9GxF5ed82lh0rZq33GvbjUu3oGwWCfOBi99jnX64mgK2Stne84obiSL1MnIE40uZey1ijzeAtOQDUoaoWl1csmvAp_989ODU5B9-vsvQLPCGBRI4xAvWbBOm7WYu6Nhxt_ISGPm7VSAuKB2Z-mIPfZkCUnK2M_2bzFTXm4rEEkm77JNh3Pt0hLO1IF6tRKHto7pE3ck9wEAIYiIaGY"/>
+</div>
+</div>
+</header>
+<!-- Chat History Area -->
+<section class="flex-1 overflow-y-auto px-8 py-6 space-y-8 bg-surface-container-low/30">
+<!-- Message Block: Other -->
+<div class="flex gap-4 max-w-2xl">
+<div class="flex flex-col items-center">
+<img class="w-10 h-10 rounded-xl object-cover mb-2" data-alt="Small avatar of a professional man in a grey suit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBrNx8NsOU9CytmW3eiDSST2oVUnqt8bZ9NvUbx2PEL8U2DYi3cUm02oSMc8AxuBf8zuHAxqdFfoK8NY3W6sC1BuAv5bdQc3tenqID0IEIRkYfUoIpoOKf_mY7Ugumvq6mwz17mLepnxkj-RqeOpukqAdTAee1R6qflgUIAtm0GoBM4HpqkWM2TigeoP73Ufk4hy2ICK-_qRoMYOr-36KJD1z7WLMBgmewOsMnobYKwbELjQh27sp5qNvCPQdyY4VhOWTttO419nJY"/>
+<div class="connection-thread h-24"></div>
+</div>
+<div class="space-y-3 pt-1">
+<div class="glass-panel p-4 rounded-2xl rounded-tl-none shadow-sm border border-outline-variant/5">
+<p class="text-on-surface leading-relaxed">Hey there! I've just uploaded the conceptual renders for the Patra Connect redesign. Would love to get your thoughts on the tonal shifts we discussed.</p>
+</div>
+<div class="flex gap-2">
+<div class="w-48 h-32 rounded-xl overflow-hidden shadow-md group relative">
+<img class="w-full h-full object-cover" data-alt="Abstract 3D render of flowing silk textures in deep indigo and violet colors, ethereal lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxCy84bT9RMx2f_d8bD8I0v01l6Oiiy7BbSfHNsmTVb_a-gbhrg52SMjSpyRpx10Tca2xZ6Jakv0ei0CagJPxucZXe3u8dooC1bxtaYBLEo7fyPeSQRshcl92yqd9y3lpTxA2fSs_PUQL87mDPygKEZ4pjtVcdf10q7V_bHTiloZSRk3VZ9GNeisAcNoSF0tsN00P6-yp4sB6MCsRE5h1Irdp7IURtOlOvNpLWaq1x74WB916L2NOfqoVbfzz9nnNiGWdYwg3dE3E"/>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined text-white" data-icon="visibility">visibility</span>
+</div>
+</div>
+<div class="w-48 h-32 rounded-xl overflow-hidden shadow-md group relative">
+<img class="w-full h-full object-cover" data-alt="Minimalist architectural interior with frosted glass walls and soft purple ambient light" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCQraEJ0KW9C6FOJx0tvToBEtBE7avbufXSMod56VrQeIh9McPXUwb33ySWYDKu9pK3_GBOxpC66LCrSV_OGVSeQVsTl5kYTJ0n5e_lcYohLsiuNqPNMmzZmpN3x6MSkVQFj5-lh0-oKCObRmnrtc7QVv6H_pKUSY-9QiPfiEjLvX2GTZo2mu3aEyE32m1SBbxac8Lh3gKvAxDGn4EmfENh55bBbU4sGUQ3K1MBN9hlZ1VuzRlU0Yd0t1sJfxDwHaOsil2XO2Fz1nI"/>
+<div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center cursor-pointer">
+<span class="material-symbols-outlined text-white" data-icon="visibility">visibility</span>
+</div>
+</div>
+</div>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant/60 font-bold px-1">10:42 AM</span>
+</div>
+</div>
+<!-- Message Block: Self -->
+<div class="flex gap-4 max-w-2xl ml-auto flex-row-reverse">
+<div class="flex flex-col items-center">
+<div class="w-10 h-10 rounded-xl bg-primary-container flex items-center justify-center overflow-hidden mb-2">
+<img class="w-full h-full object-cover" data-alt="Avatar of user, woman with curly hair" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTh24a0dyqu2W4H-CjW0gvEBJy3_RKuV64targ-biTbxqa2egJjsyqfaOLTT3Ed96cW_2d_NyYDr2KSydT5XCLcTOvm2ew6qfCi-MYiQArFsjuMyXIw2hlw1b8Zlm28_t43cXeTalV1d4yLd9pd-LQQfuz6HT7e9ymhhO3al537VuY7Xot1mj2PX4OBCMaYJGjlL3HQ8soh_iuwc-JXhWxyv4q8WrxB0HQyFZ69dPXFLUtgctg5gZnhcLDIZ92PRAymbg7w-G1kzI"/>
+</div>
+</div>
+<div class="space-y-3 pt-1 text-right">
+<div class="bg-primary text-on-primary p-4 rounded-2xl rounded-tr-none shadow-lg shadow-primary/10">
+<p class="leading-relaxed">These look incredible, Julian. The "No-Line" rule is really working here. Let's push the backdrop-blur on the panels just a tiny bit more to increase that editorial feel.</p>
+</div>
+<div class="bg-primary text-on-primary p-4 rounded-2xl shadow-lg shadow-primary/10">
+<p class="leading-relaxed">Can we also try the connection thread with the secondary-to-tertiary gradient?</p>
+</div>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant/60 font-bold px-1">10:45 AM</span>
+</div>
+</div>
+<!-- Date Separator -->
+<div class="flex items-center justify-center py-4">
+<div class="h-[1px] flex-1 bg-outline-variant/20"></div>
+<span class="px-4 text-[10px] uppercase tracking-widest text-on-surface-variant font-bold">New Messages</span>
+<div class="h-[1px] flex-1 bg-outline-variant/20"></div>
+</div>
+<!-- Message Block: Other -->
+<div class="flex gap-4 max-w-2xl">
+<div class="flex flex-col items-center">
+<img class="w-10 h-10 rounded-xl object-cover mb-2" data-alt="Small avatar of a professional man in a grey suit" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDk9qXv0c-XY5Fx0Jk0n3I_skSP8HjQIvIev6M-QH16It64nqTjQp1ehT3K_N2Sy_7WS4aNeKKTwJNN5VEsPIwAgqf8gxw1yHbvRrTnc6OED4l_VanXbsfmnZN6YO97h3vUrSCAX4hwY2NX5YoCMglmSv1aCcUwigNIe0Pul2UqUdXr_Hqm-nVBMY4m2i4UTllHr-ZSYgvFQ3qa99ZtRTjDbHP64lBS-PagM4xBBcqmm58cGh8gHXTr6h3yoVLXSCLQd4caEDsCsGc"/>
+</div>
+<div class="space-y-3 pt-1">
+<div class="glass-panel p-4 rounded-2xl rounded-tl-none shadow-sm border border-outline-variant/5">
+<p class="text-on-surface leading-relaxed">Absolutely. Applying those changes now. Should have a fresh preview for you in 5 minutes!</p>
+</div>
+<span class="text-[10px] uppercase tracking-widest text-on-surface-variant/60 font-bold px-1">Just now</span>
+</div>
+</div>
+</section>
+<!-- Message Input Shell -->
+<footer class="p-8 bg-surface-container-low/50">
+<div class="glass-panel p-2 rounded-2xl flex items-center gap-2 shadow-xl shadow-on-surface/5 border border-white">
+<button class="p-3 text-on-surface-variant hover:bg-surface-container hover:text-primary rounded-xl transition-all">
+<span class="material-symbols-outlined" data-icon="attach_file">attach_file</span>
+</button>
+<input class="flex-1 bg-transparent border-none focus:ring-0 text-on-surface placeholder-on-surface-variant/50 font-medium px-2" placeholder="Message Julian Vance..." type="text"/>
+<div class="flex items-center gap-1">
+<button class="p-3 text-on-surface-variant hover:bg-surface-container rounded-xl transition-all">
+<span class="material-symbols-outlined" data-icon="mood">mood</span>
+</button>
+<button class="bg-primary text-on-primary p-3 rounded-xl flex items-center justify-center shadow-md shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined" data-icon="send" style="font-variation-settings: 'FILL' 1;">send</span>
+</button>
+</div>
+</div>
+<!-- Shared Footer Branding -->
+<div class="flex justify-center items-center gap-4 w-full mt-4 opacity-80">
+<span class="font-['Plus_Jakarta_Sans'] text-[10px] uppercase tracking-widest text-on-surface-variant">Made by <span class="font-bold text-[#4052b6]">Patra</span></span>
+<span class="text-outline-variant/40">|</span>
+<a class="font-['Plus_Jakarta_Sans'] text-[10px] uppercase tracking-widest text-[#5a5781] hover:text-[#4052b6]" href="#">Privacy Policy</a>
+<a class="font-['Plus_Jakarta_Sans'] text-[10px] uppercase tracking-widest text-[#5a5781] hover:text-[#4052b6]" href="#">Terms of Service</a>
+</div>
+</footer>
+<!-- Floating Action Button (FAB) - Suppression Logic Applied (Not rendered on focused chat task) -->
+</main>
+<!-- Side Overlay for Channel Navigation (Asymmetric Touch) -->
+<div class="hidden xl:flex w-80 bg-surface border-l border-outline-variant/10 flex-col p-8 overflow-y-auto">
+<h3 class="font-headline font-bold text-on-surface-variant text-sm mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="grid_view">grid_view</span>
+            Project Channels
+        </h3>
+<div class="space-y-6">
+<div class="group cursor-pointer">
+<div class="flex justify-between items-center mb-2">
+<span class="font-bold text-primary text-xs uppercase tracking-tighter"># Brand-Identity</span>
+<span class="w-2 h-2 bg-error rounded-full"></span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+<p class="mt-2 text-[11px] text-on-surface-variant font-medium">8 new updates in typography specs</p>
+</div>
+<div class="group cursor-pointer">
+<div class="flex justify-between items-center mb-2">
+<span class="font-bold text-on-surface-variant text-xs uppercase tracking-tighter"># Mobile-App-UX</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-primary w-1/4"></div>
+</div>
+<p class="mt-2 text-[11px] text-on-surface-variant/60 font-medium">Last active 2h ago</p>
+</div>
+<div class="group cursor-pointer opacity-50">
+<div class="flex justify-between items-center mb-2">
+<span class="font-bold text-on-surface-variant text-xs uppercase tracking-tighter"># Engineering-Handoff</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container rounded-full overflow-hidden">
+<div class="h-full bg-outline-variant w-0"></div>
+</div>
+</div>
+</div>
+<div class="mt-12">
+<h3 class="font-headline font-bold text-on-surface-variant text-sm mb-6">Pinned Assets</h3>
+<div class="grid grid-cols-2 gap-3">
+<div class="aspect-square bg-surface-container-low rounded-xl border border-outline-variant/10 flex flex-col items-center justify-center gap-2 p-4 hover:bg-surface-container transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-primary" data-icon="palette">palette</span>
+<span class="text-[10px] font-bold text-center">Style_Guide.pdf</span>
+</div>
+<div class="aspect-square bg-surface-container-low rounded-xl border border-outline-variant/10 flex flex-col items-center justify-center gap-2 p-4 hover:bg-surface-container transition-colors cursor-pointer">
+<span class="material-symbols-outlined text-tertiary" data-icon="auto_awesome">auto_awesome</span>
+<span class="text-[10px] font-bold text-center">V4_Motion.mp4</span>
+</div>
+</div>
+</div>
+</div>
+</body></html>

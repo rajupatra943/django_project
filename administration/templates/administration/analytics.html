@@ -1,0 +1,135 @@
+{% extends 'administration/base.html' %}
+
+{% block title %}Patra Admin | Statistics & Growth{% endblock %}
+{% block page_title %}Platform Analytics{% endblock %}
+
+{% block content %}
+<div class="stats-grid" style="margin-bottom: 2rem;">
+    <div class="stat-card">
+        <div class="stat-icon" style="background-color: rgba(99, 102, 241, 0.1); color: var(--primary);">
+            <i data-lucide="activity"></i>
+        </div>
+        <div class="stat-info">
+            <div class="label">Daily Active Users</div>
+            <div class="value">{{ dau }}</div>
+        </div>
+    </div>
+    
+    <div class="stat-card">
+        <div class="stat-icon" style="background-color: rgba(168, 85, 247, 0.1); color: #a855f7;">
+            <i data-lucide="trending-up"></i>
+        </div>
+        <div class="stat-info">
+            <div class="label">Growth Rate</div>
+            <div class="value">+12% <span style="font-size: 0.75rem; font-weight: normal; color: var(--success);">(vs last week)</span></div>
+        </div>
+    </div>
+</div>
+
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-bottom: 2rem;">
+    <div class="chart-container">
+        <h3 style="margin-top: 0; margin-bottom: 1.5rem; font-size: 1rem;">Message Growth (Last 30 Days)</h3>
+        <canvas id="messagesGrowthChart" height="200"></canvas>
+    </div>
+    
+    <div class="chart-container">
+        <h3 style="margin-top: 0; margin-bottom: 1.5rem; font-size: 1rem;">User Registrations (Last 30 Days)</h3>
+        <canvas id="registrationsGrowthChart" height="200"></canvas>
+    </div>
+</div>
+
+<div class="table-container">
+    <div style="padding: 1.5rem;">
+        <h3 style="margin: 0; font-size: 1rem;">Daily Engagement Stats</h3>
+    </div>
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>New Users</th>
+                <th>Messages Sent</th>
+                <th>Engagement Rate</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for reg in reg_stats %}
+            <tr>
+                <td>{{ reg.day|date:"M d, Y" }}</td>
+                <td>{{ reg.count }}</td>
+                <td>
+                    {% for msg in msg_stats %}
+                        {% if msg.day == reg.day %}{{ msg.count }}{% endif %}
+                    {% endfor %}
+                </td>
+                <td>
+                    <span class="badge badge-success">High</span>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="4" style="text-align: center; color: var(--text-muted);">No activity data yet</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Messages Growth Chart
+    const msgCtx = document.getElementById('messagesGrowthChart').getContext('2d');
+    const msgLabels = JSON.parse('{{ msg_labels_json|safe }}');
+    const msgData = JSON.parse('{{ msg_data_json|safe }}');
+    
+    new Chart(msgCtx, {
+        type: 'bar',
+        data: {
+            labels: msgLabels,
+            datasets: [{
+                label: 'Messages',
+                data: msgData,
+                backgroundColor: 'rgba(99, 102, 241, 0.6)',
+                borderRadius: 4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, grid: { color: 'rgba(255, 255, 255, 0.1)' }, ticks: { color: '#94a3b8' } },
+                x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
+            }
+        }
+    });
+
+    // Registrations Growth Chart
+    const regCtx = document.getElementById('registrationsGrowthChart').getContext('2d');
+    const regLabels = JSON.parse('{{ reg_labels_json|safe }}');
+    const regData = JSON.parse('{{ reg_data_json|safe }}');
+    
+    new Chart(regCtx, {
+        type: 'line',
+        data: {
+            labels: regLabels,
+            datasets: [{
+                label: 'Registrations',
+                data: regData,
+                borderColor: '#10b981',
+                backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: { legend: { display: false } },
+            scales: {
+                y: { beginAtZero: true, grid: { color: 'rgba(255, 255, 255, 0.1)' }, ticks: { color: '#94a3b8' } },
+                x: { grid: { display: false }, ticks: { color: '#94a3b8' } }
+            }
+        }
+    });
+</script>
+{% endblock %}

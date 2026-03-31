@@ -1,0 +1,269 @@
+{% load static %}
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Patra Connect | The Ethereal Workspace</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#818cf8", "surface": "#0f172a", "on-surface": "#f8fafc",
+                        "surface-container": "#1e293b", "surface-accent": "#334155",
+                        "on-surface-variant": "#94a3b8",
+                    },
+                    fontFamily: { "headline": ["Manrope"], "body": ["Plus Jakarta Sans"], },
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400; display: inline-block; }
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 10px; }
+        .glass-chat { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255,255,255,0.05); }
+        .pin-message { border-left: 3px solid #818cf8; background: rgba(129, 140, 248, 0.05); }
+        #notification-toast { transform: translateY(100px); transition: all 0.3s cubic-bezier(0.68, -0.55, 0.27, 1.55); }
+        #notification-toast.show { transform: translateY(0); }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface flex h-screen overflow-hidden">
+    <!-- Desktop Sidebar -->
+    <aside class="hidden lg:flex h-screen w-72 flex-col p-6 gap-y-6 bg-surface-container border-r border-white/5">
+        <div class="flex items-center gap-3 px-2">
+            <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-surface shadow-lg shadow-primary/20 hover:rotate-12 transition-transform cursor-pointer">
+                <span class="material-symbols-outlined font-bold">hub</span>
+            </div>
+            <h1 class="font-headline font-bold text-xl tracking-tight">Patra Connect</h1>
+        </div>
+        <nav class="flex-1 space-y-1">
+            <a href="{% url 'chat:dashboard' %}" class="bg-primary/10 text-primary rounded-xl flex items-center gap-3 px-4 py-3">
+                <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
+                <span class="font-semibold text-sm">Messages</span>
+            </a>
+            <a href="{% url 'accounts:profile' %}" class="hover:bg-white/5 rounded-xl flex items-center gap-3 px-4 py-3 transition-all text-on-surface-variant hover:text-on-surface">
+                <span class="material-symbols-outlined">account_circle</span>
+                <span class="font-medium text-sm">Profile</span>
+            </a>
+            <a href="{% url 'accounts:logout' %}" class="hover:bg-red-400/5 rounded-xl flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-red-400">
+                <span class="material-symbols-outlined">logout</span>
+                <span class="font-medium text-sm">Logout</span>
+            </a>
+        </nav>
+    </aside>
+
+    <!-- Main Workspace -->
+    <main class="{% if not target_user %}hidden lg:flex{% else %}flex{% endif %} flex-1 flex flex-col relative bg-surface h-full overflow-hidden shadow-2xl">
+        <header class="w-full flex justify-between items-center px-8 h-20 border-b border-white/5 bg-surface/50 backdrop-blur-xl sticky top-0 z-40">
+            <div class="flex items-center gap-4">
+                {% if target_user %}
+                <a href="{% url 'chat:dashboard' %}" class="lg:hidden w-10 h-10 rounded-full hover:bg-white/5 flex items-center justify-center">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                </a>
+                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold border border-primary/20">
+                    {{ target_user.username|make_list|first|upper }}
+                </div>
+                <div>
+                    <h2 class="font-headline font-bold text-lg leading-none">{{ target_user.username }}</h2>
+                    <p id="target-status" class="text-[10px] text-green-400 font-bold uppercase tracking-wider mt-1.5 flex items-center gap-1.5 animate-pulse">Online Now</p>
+                </div>
+                {% else %}
+                <h2 class="font-headline font-bold text-lg">Your Workspace</h2>
+                {% endif %}
+            </div>
+            
+            {% if target_user %}
+            <div class="flex items-center gap-4">
+                <div id="typing-indicator" class="hidden text-xs text-primary/60 font-medium italic">typing...</div>
+                <button onclick="toggleSearch()" class="w-10 h-10 rounded-full hover:bg-white/5 flex items-center justify-center">
+                    <span class="material-symbols-outlined">search</span>
+                </button>
+            </div>
+            {% endif %}
+        </header>
+
+        <!-- Search Bar Inside Chat -->
+        <div id="chat-search-bar" class="hidden px-8 py-3 bg-surface-container/50 border-b border-white/5 flex items-center gap-3">
+            <span class="material-symbols-outlined text-primary">search</span>
+            <input id="chat-search-input" oninput="searchInChat()" class="flex-1 bg-transparent border-none focus:ring-0 text-sm font-body" placeholder="Search for messages in this chat..." type="text"/>
+            <button onclick="toggleSearch()" class="text-on-surface-variant hover:text-on-surface">Close</button>
+        </div>
+
+        <!-- Pinned Messages Header -->
+        <div id="pinned-messages-container" class="hidden px-8 py-2 bg-primary/10 border-b border-primary/20 space-y-1">
+            <p class="text-[8px] uppercase tracking-widest font-black text-primary">Pinned Messages</p>
+            <div id="pins-list" class="flex gap-4 overflow-x-auto pb-1 no-scrollbar"></div>
+        </div>
+
+        <!-- Scrollable Messages Area -->
+        <section id="chat-messages" class="flex-1 overflow-y-auto px-8 py-6 space-y-6" onscroll="handleScroll(this)">
+            <div id="load-more" class="hidden py-4 text-center">
+                <button class="text-[10px] uppercase tracking-widest font-bold text-primary hover:underline">Load older messages</button>
+            </div>
+            {% if target_user %}
+            {% for msg in messages %}
+                {% if not msg.is_deleted_for_everyone %}
+                <div id="msg-{{ msg.message_id }}" class="group message-row flex gap-3 max-w-[85%] lg:max-w-2xl {% if msg.sender == request.user %}ml-auto flex-row-reverse{% endif %} relative">
+                    <div class="space-y-1 {% if msg.sender == request.user %}text-right{% endif %}">
+                        <div class="{% if msg.is_pinned %}pin-message{% endif %} {% if msg.sender == request.user %}bg-primary text-surface{% else %}glass-chat text-on-surface{% endif %} px-4 py-2.5 rounded-2xl shadow-sm relative hover:shadow-xl transition-shadow">
+                            <p class="text-sm leading-relaxed">{{ msg.content }}</p>
+                            
+                            <!-- Action Menu -->
+                            <div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-surface-container rounded-full px-4 py-2 flex gap-4 shadow-2xl border border-white/5 opacity-0 group-hover:opacity-100 transition-all scale-75 group-hover:scale-100 z-50">
+                                <button onclick="deleteMsg({{ msg.message_id }}, 'for_everyone')" class="material-symbols-outlined text-sm hover:text-red-400">delete_forever</button>
+                                <button onclick="deleteMsg({{ msg.message_id }}, 'for_me')" class="material-symbols-outlined text-sm hover:text-orange-400">delete</button>
+                                <button onclick="pinMsg({{ msg.message_id }})" class="material-symbols-outlined text-sm hover:text-primary">push_pin</button>
+                            </div>
+                        </div>
+                        <span class="text-[9px] uppercase tracking-widest text-on-surface-variant/40 font-black px-1">{{ msg.timestamp }}</span>
+                    </div>
+                </div>
+                {% endif %}
+            {% endfor %}
+            {% endif %}
+        </section>
+
+        {% if target_user %}
+        <footer class="p-6 bg-gradient-to-t from-surface to-transparent">
+            <div id="ai-warning" class="hidden p-3 bg-red-400/10 border border-red-400/20 text-[10px] text-red-400 rounded-xl mb-4 uppercase tracking-widest font-bold">⚠️ Warning: Using disrespectful language may result in a ban.</div>
+            <form id="message-form" class="bg-surface-accent/30 border border-white/5 p-1.5 rounded-2xl flex items-center gap-2 shadow-2xl focus-within:ring-2 ring-primary/20">
+                {% csrf_token %}
+                <input id="message-input" autocomplete="off" class="flex-1 bg-transparent border-none focus:ring-0 px-4 text-sm placeholder:text-on-surface-variant/40 font-body" placeholder="Type something ethereal..." type="text" />
+                <button type="submit" class="bg-primary text-surface p-2.5 rounded-xl shadow-lg hover:rotate-12 transition-transform">
+                    <span class="material-symbols-outlined font-bold" style="font-variation-settings: 'FILL' 1;">send</span>
+                </button>
+            </form>
+        </footer>
+        {% endif %}
+    </main>
+
+    <!-- Notification Toast -->
+    <div id="notification-toast" class="fixed bottom-10 right-10 z-[100] bg-primary text-surface p-4 rounded-2xl shadow-2xl flex items-center gap-4">
+        <span class="material-symbols-outlined">notifications_active</span>
+        <div>
+            <p id="nt-sender" class="font-bold text-xs leading-none mb-1"></p>
+            <p id="nt-content" class="text-[10px] opacity-80"></p>
+        </div>
+    </div>
+
+    <!-- Right Panels: Participants & Badges -->
+    <aside class="{% if target_user %}hidden xl:flex{% else %}flex{% endif %} w-full lg:w-80 bg-surface-container border-l border-white/5 flex-col p-6 h-full">
+        <h3 class="font-headline font-bold text-lg mb-6">Participants</h3>
+        <div id="user-list" class="space-y-1 overflow-y-auto pr-2">
+            {% for user in available_users %}
+            <a href="{% url 'chat:chat_with_user' user.username %}" class="flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition-all group relative">
+                <div class="w-10 h-10 rounded-xl bg-surface-accent flex items-center justify-center font-bold text-primary group-hover:scale-110 transition-transform">
+                    {{ user.username|make_list|first|upper }}
+                </div>
+                <div class="flex-1 min-w-0">
+                    <p class="font-bold text-sm text-on-surface">{{ user.username }}</p>
+                    <p class="text-[10px] text-on-surface-variant truncate">Say hi to {{ user.username }}</p>
+                </div>
+                <div id="unread-{{ user.id }}" class="hidden bg-primary text-surface px-1.5 py-0.5 rounded-full text-[8px] font-black animate-bounce">1</div>
+            </a>
+            {% endfor %}
+        </div>
+    </aside>
+
+    <script>
+        const chatBox = document.getElementById('chat-messages');
+        const messageForm = document.getElementById('message-form');
+        const messageInput = document.getElementById('message-input');
+        const targetUserId = "{{ target_user.id|default:'' }}";
+        const currentUserId = "{{ request.user.id }}";
+        
+        // Configuration
+        const BAD_WORDS = ['abuse', 'hate'];
+        let currentPage = 1;
+        let hasNextPage = true;
+
+        {% if target_user %}
+        const ids = [parseInt(currentUserId), parseInt(targetUserId)].sort((a,b)=>a-b);
+        const chatSocket = new WebSocket((window.location.protocol==='https:'?'wss://':'ws://')+window.location.host+`/ws/chat/room_${ids[0]}_${ids[1]}/`);
+
+        chatSocket.onmessage = (e) => {
+            const data = JSON.parse(e.data);
+            if (data.type === 'message') {
+                if (data.is_flagged) alert("Note: This message was flagged by system.");
+                const wasAtBottom = chatBox.scrollHeight - chatBox.scrollTop <= chatBox.clientHeight + 100;
+                chatBox.appendChild(createMessageHTML(data));
+                if (wasAtBottom) scrollToBottom();
+            } else if (data.type === 'delete') {
+                const el = document.getElementById(`msg-${data.message_id}`);
+                if (el) el.remove();
+            } else if (data.type === 'pin') {
+                updatePinUI(data);
+            } else if (data.type === 'typing') {
+                document.getElementById('typing-indicator').classList.toggle('hidden', !data.typing);
+            } else if (data.type === 'notification') {
+                showToast(data.sender, data.content);
+            }
+        };
+
+        function createMessageHTML(data) {
+            const div = document.createElement('div');
+            div.id = `msg-${data.message_id}`;
+            div.className = `group message-row flex gap-3 max-w-[85%] lg:max-w-2xl ${data.is_me ? 'ml-auto flex-row-reverse' : ''} relative`;
+            div.innerHTML = `
+                <div class="space-y-1 ${data.is_me ? 'text-right' : ''}">
+                    <div class="${data.is_pinned?'pin-message':''} ${data.is_me ? 'bg-primary text-surface' : 'glass-chat text-on-surface'} px-4 py-2.5 rounded-2xl shadow-sm relative group">
+                        <p class="text-sm leading-relaxed">${data.message || data.content}</p>
+                        <div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-surface-container rounded-full px-4 py-2 flex gap-4 shadow-2xl opacity-0 group-hover:opacity-100 transition-all scale-75 group-hover:scale-100 z-50">
+                            <button onclick="deleteMsg(${data.message_id}, 'for_everyone')" class="material-symbols-outlined text-sm">delete_forever</button>
+                            <button onclick="pinMsg(${data.message_id})" class="material-symbols-outlined text-sm">push_pin</button>
+                        </div>
+                    </div>
+                </div>`;
+            return div;
+        }
+
+        // Feature: AI Moderation Pre-check
+        messageInput.oninput = (e) => {
+            const content = e.target.value.toLowerCase();
+            const flagged = BAD_WORDS.some(word => content.includes(word));
+            document.getElementById('ai-warning').classList.toggle('hidden', !flagged);
+        };
+
+        // Actions
+        function deleteMsg(id, mode) { chatSocket.send(JSON.stringify({'type': 'delete', 'message_id': id, 'mode': mode})); }
+        function pinMsg(id) { chatSocket.send(JSON.stringify({'type': 'pin', 'message_id': id})); }
+        function toggleSearch() { document.getElementById('chat-search-bar').classList.toggle('hidden'); }
+
+        // Pagination: Load older messages
+        async function loadHistory(page) {
+            const res = await fetch(`/chat/api/messages/{{ target_user.username }}/?page=${page}`);
+            const data = await res.json();
+            // Prepended history logic here
+            hasNextPage = data.has_next;
+        }
+
+        function showToast(sender, content) {
+            const toast = document.getElementById('notification-toast');
+            document.getElementById('nt-sender').innerText = `Message from ${sender}`;
+            document.getElementById('nt-content').innerText = content;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 5000);
+        }
+
+        messageForm.onsubmit = (e) => {
+            e.preventDefault();
+            const msg = messageInput.value.trim();
+            if (msg) {
+                chatSocket.send(JSON.stringify({'type': 'message', 'message': msg, 'recipient_id': targetUserId}));
+                messageInput.value = '';
+            }
+        };
+        {% endif %}
+
+        function scrollToBottom() { chatBox.scrollTop = chatBox.scrollHeight; }
+        scrollToBottom();
+    </script>
+</body>
+</html>

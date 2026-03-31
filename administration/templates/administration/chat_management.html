@@ -1,0 +1,82 @@
+{% extends 'administration/base.html' %}
+
+{% block title %}Patra Admin | Chat Management{% endblock %}
+{% block page_title %}Chat Management{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem; gap: 1rem;">
+    <form action="{% url 'administration:chat_management' %}" method="GET" style="display: flex; gap: 1rem; width: 400px; position: relative;">
+        <i data-lucide="search" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); width: 18px; height: 18px;"></i>
+        <input type="text" name="search" value="{{ search_query }}" placeholder="Filter messages by keyword..." 
+            style="width: 100%; border: 1px solid var(--border); border-radius: 0.5rem; background-color: var(--card-bg); color: var(--text-main); padding: 0.75rem 1rem 0.75rem 2.75rem;">
+    </form>
+    
+    <div style="display: flex; gap: 1rem;">
+        <a href="{% url 'administration:chat_history' %}" class="btn btn-outline">
+            <i data-lucide="history"></i>
+            Compare Conversations
+        </a>
+    </div>
+</div>
+
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Sender</th>
+                <th>Recipient</th>
+                <th>Content</th>
+                <th>Timestamp</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for msg in messages %}
+            <tr>
+                <td>
+                    <div style="display: flex; align-items: center; gap: 0.5rem;">
+                        <span style="font-weight: 500;">{{ msg.sender.username }}</span>
+                    </div>
+                </td>
+                <td>
+                    <span style="font-weight: 500;">{{ msg.recipient.username }}</span>
+                </td>
+                <td style="max-width: 400px; color: var(--text-muted);">
+                    {% if msg.is_deleted_for_everyone %}
+                    <span style="font-style: italic; color: var(--danger);">[DELETED FOR EVERYONE]</span>
+                    {% else %}
+                    {{ msg.content|truncatechars:100 }}
+                    {% if msg.attachment %}
+                    <div style="font-size: 0.75rem; color: var(--primary); margin-top: 0.25rem;">[ATTACHMENT]</div>
+                    {% endif %}
+                    {% endif %}
+                </td>
+                <td>{{ msg.timestamp|date:"M d, H:i" }}</td>
+                <td>
+                    {% if msg.is_flagged %}
+                    <span class="badge badge-danger">Flagged</span>
+                    {% elif msg.is_read %}
+                    <span class="badge badge-success">Read</span>
+                    {% else %}
+                    <span class="badge" style="background-color: rgba(51, 65, 85, 0.5); color: var(--text-muted);">Sent</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <form action="{% url 'administration:message_delete' msg.id %}" method="POST" onsubmit="return confirm('Are you sure you want to delete this message?')">
+                            {% csrf_token %}
+                            <button type="submit" class="btn btn-outline" style="padding: 0.25rem 0.5rem; color: var(--danger);"><i data-lucide="trash-2" style="width: 16px; height: 16px;"></i></button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align: center; color: var(--text-muted);">No messages found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

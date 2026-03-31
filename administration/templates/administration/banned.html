@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Account Suspended</title>
+    <style>
+        body { font-family: sans-serif; display: flex; align-items: center; justify-content: center; height: 100vh; background: #0f172a; color: white; margin: 0; }
+        .card { background: #1e293b; padding: 2rem; border-radius: 1rem; text-align: center; max-width: 400px; border: 1px solid #ef4444; }
+        h1 { color: #ef4444; }
+        .reason { background: rgba(239, 68, 68, 0.1); padding: 1rem; border-radius: 0.5rem; margin: 1.5rem 0; font-family: monospace; }
+        .btn { display: inline-block; padding: 0.5rem 1rem; background: #6366f1; color: white; text-decoration: none; border-radius: 0.5rem; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Account Suspended</h1>
+        <p>Your access to Patra Connect has been suspended for violating our community guidelines.</p>
+        <div class="reason">
+            <strong>Reason:</strong><br>
+            {{ reason|default:"Violation of platform terms." }}
+        </div>
+        <p>If you believe this was an error, please contact support.</p>
+        <a href="{% url 'accounts:logout' %}" class="btn">Logout</a>
+    </div>
+</body>
+</html>

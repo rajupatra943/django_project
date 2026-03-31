@@ -1,0 +1,64 @@
+{% extends 'administration/base.html' %}
+
+{% block title %}Patra Admin | Content Reports{% endblock %}
+{% block page_title %}Content Reports{% endblock %}
+
+{% block content %}
+<div class="table-container">
+    <table>
+        <thead>
+            <tr>
+                <th>Reporter</th>
+                <th>Target Type</th>
+                <th>Reason</th>
+                <th>Created</th>
+                <th>Status</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for report in reports %}
+            <tr>
+                <td>
+                    <div style="font-weight: 500;">{{ report.reporter.username }}</div>
+                </td>
+                <td>
+                    <span class="badge" style="background-color: rgba(51, 65, 85, 0.5); color: var(--text-muted);">{{ report.content_type.model|upper }}</span>
+                </td>
+                <td style="max-width: 400px;">{{ report.reason }}</td>
+                <td>{{ report.created_at|date:"M d, H:i" }}</td>
+                <td>
+                    {% if report.status == 'pending' %}
+                    <span class="badge badge-warning">Pending</span>
+                    {% elif report.status == 'reviewed' %}
+                    <span class="badge" style="background-color: rgba(99, 102, 241, 0.1); color: var(--primary);">Reviewed</span>
+                    {% elif report.status == 'action_taken' %}
+                    <span class="badge badge-success">Action Taken</span>
+                    {% else %}
+                    <span class="badge" style="background-color: rgba(51, 65, 85, 0.5); color: var(--text-muted);">Dismissed</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <div style="display: flex; gap: 0.5rem;">
+                        <form action="{% url 'administration:report_action' report.id %}" method="POST">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="reviewed">
+                            <button type="submit" class="btn btn-outline" style="padding: 0.25rem 0.5rem; color: var(--success);"><i data-lucide="check" style="width: 16px; height: 16px;"></i></button>
+                        </form>
+                        <form action="{% url 'administration:report_action' report.id %}" method="POST">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="dismiss">
+                            <button type="submit" class="btn btn-outline" style="padding: 0.25rem 0.5rem; color: var(--danger);"><i data-lucide="x" style="width: 16px; height: 16px;"></i></button>
+                        </form>
+                    </div>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="text-align: center; color: var(--text-muted);">No reports found</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

@@ -1,0 +1,164 @@
+{% extends 'administration/base.html' %}
+
+{% block title %}Patra Admin | Dashboard{% endblock %}
+{% block page_title %}Dashboard Overview{% endblock %}
+
+{% block content %}
+<div class="stats-grid">
+    <div class="stat-card">
+        <div class="stat-icon" style="background-color: rgba(99, 102, 241, 0.1); color: var(--primary);">
+            <i data-lucide="users"></i>
+        </div>
+        <div class="stat-info">
+            <div class="label">Total Users</div>
+            <div class="value">{{ total_users }}</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background-color: rgba(16, 185, 129, 0.1); color: var(--success);">
+            <i data-lucide="user-check"></i>
+        </div>
+        <div class="stat-info">
+            <div class="label">Active Users</div>
+            <div class="value">{{ active_users }}</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background-color: rgba(245, 158, 11, 0.1); color: var(--warning);">
+            <i data-lucide="wifi"></i>
+        </div>
+        <div class="stat-info">
+            <div class="label">Online Now</div>
+            <div class="value">{{ online_users }}</div>
+        </div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-icon" style="background-color: rgba(168, 85, 247, 0.1); color: #a855f7;">
+            <i data-lucide="message-square"></i>
+        </div>
+        <div class="stat-info">
+            <div class="label">Total Messages</div>
+            <div class="value">{{ total_messages }}</div>
+        </div>
+    </div>
+</div>
+
+<div class="chart-container">
+    <h3 style="margin-top: 0; margin-bottom: 1.5rem; font-size: 1rem;">Message Activity (Last 7 Days)</h3>
+    <canvas id="messagesChart" height="100"></canvas>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1.5rem;">
+    <!-- Recent Registrations -->
+    <div class="table-container">
+        <div style="padding: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="margin: 0; font-size: 1rem;">Recent Registrations</h3>
+            <a href="{% url 'administration:user_management' %}" class="btn btn-outline" style="font-size: 0.75rem;">View All</a>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Joined</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for user in recent_registrations %}
+                <tr>
+                    <td>
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <img src="{% if user.profile.photo %}{{ user.profile.photo.url }}{% else %}https://ui-avatars.com/api/?name={{ user.username }}{% endif %}" style="width: 32px; height: 32px; border-radius: 50%;" alt="">
+                            <span>{{ user.username }}</span>
+                        </div>
+                    </td>
+                    <td>{{ user.date_joined|date:"M d, Y" }}</td>
+                    <td>
+                        {% if user.is_active %}
+                        <span class="badge badge-success">Active</span>
+                        {% else %}
+                        <span class="badge badge-danger">Inactive</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Recent Reports -->
+    <div class="table-container">
+        <div style="padding: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+            <h3 style="margin: 0; font-size: 1rem;">Pending Reports</h3>
+            <a href="{% url 'administration:reports_list' %}" class="btn btn-outline" style="font-size: 0.75rem;">View All</a>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Reporter</th>
+                    <th>Type</th>
+                    <th>Reason</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for report in recent_reports %}
+                <tr>
+                    <td>{{ report.reporter.username }}</td>
+                    <td>{{ report.content_type.model }}</td>
+                    <td>{{ report.reason|truncatechars:30 }}</td>
+                    <td>
+                        <a href="{% url 'administration:reports_list' %}" class="btn btn-outline" style="padding: 0.25rem 0.5rem; font-size: 0.75rem;">Review</a>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="4" style="text-align: center; color: var(--text-muted);">No pending reports</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    const ctx = document.getElementById('messagesChart').getContext('2d');
+    const labels = JSON.parse('{{ labels_json|safe }}');
+    const data = JSON.parse('{{ counts_json|safe }}');
+    
+    new Chart(ctx, {
+        type: 'line',
+        data: {
+            labels: labels,
+            datasets: [{
+                label: 'Messages Sent',
+                data: data,
+                borderColor: '#6366f1',
+                backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                borderWidth: 3,
+                fill: true,
+                tension: 0.4
+            }]
+        },
+        options: {
+            responsive: true,
+            plugins: {
+                legend: { display: false }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    grid: { color: 'rgba(255, 255, 255, 0.1)' },
+                    ticks: { color: '#94a3b8' }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { color: '#94a3b8' }
+                }
+            }
+        }
+    });
+</script>
+{% endblock %}

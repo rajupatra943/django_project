@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Patra Connect - Connect Instantly</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-dim": "#060e20",
+              "on-background": "#dee5ff",
+              "tertiary-dim": "#ef84cd",
+              "primary-fixed": "#8d98ff",
+              "secondary-container": "#44359e",
+              "on-secondary-fixed-variant": "#4e40a9",
+              "surface-container-low": "#091328",
+              "on-primary": "#101b8b",
+              "surface-container-lowest": "#000000",
+              "secondary-fixed": "#d3ccff",
+              "on-tertiary": "#70175c",
+              "tertiary-container": "#ff91db",
+              "on-secondary": "#1c0071",
+              "outline-variant": "#40485d",
+              "on-error-container": "#ffb2b9",
+              "on-error": "#490013",
+              "surface-container": "#0f1930",
+              "error-dim": "#d73357",
+              "surface-variant": "#192540",
+              "on-primary-fixed": "#000000",
+              "on-secondary-fixed": "#311e8b",
+              "on-surface-variant": "#a3aac4",
+              "secondary-fixed-dim": "#c4bcff",
+              "tertiary-fixed-dim": "#ef84cd",
+              "error-container": "#a70138",
+              "on-secondary-container": "#d2caff",
+              "inverse-on-surface": "#4d556b",
+              "on-surface": "#dee5ff",
+              "primary": "#9fa7ff",
+              "on-tertiary-fixed-variant": "#6f165b",
+              "secondary": "#9d90fd",
+              "tertiary": "#ffa9e0",
+              "on-tertiary-container": "#640951",
+              "surface-container-high": "#141f38",
+              "primary-fixed-dim": "#7f8af6",
+              "background": "#060e20",
+              "outline": "#6d758c",
+              "inverse-surface": "#faf8ff",
+              "primary-container": "#8d98ff",
+              "primary-dim": "#8a95ff",
+              "surface-tint": "#9fa7ff",
+              "on-primary-fixed-variant": "#0c1889",
+              "inverse-primary": "#4954bc",
+              "error": "#ff6e84",
+              "on-tertiary-fixed": "#3f0032",
+              "secondary-dim": "#9d90fd",
+              "tertiary-fixed": "#ff91db",
+              "on-primary-container": "#000a7b",
+              "surface-bright": "#1f2b49",
+              "surface": "#060e20",
+              "surface-container-highest": "#192540"
+            },
+            fontFamily: {
+              "headline": ["Manrope"],
+              "body": ["Plus Jakarta Sans"],
+              "label": ["Plus Jakarta Sans"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+        .headline-font { font-family: 'Manrope', sans-serif; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-nav {
+            backdrop-filter: blur(20px);
+            background-color: rgba(15, 25, 48, 0.8);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary selection:text-on-primary">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 bg-[#060e20] shadow-2xl shadow-black/40 h-20">
+<div class="flex justify-between items-center px-8 h-full w-full max-w-7xl mx-auto">
+<div class="text-2xl font-black text-[#9fa7ff] tracking-tighter headline-font">
+                Patra Connect
+            </div>
+<div class="hidden md:flex items-center gap-8 font-['Manrope'] font-bold tracking-tight">
+<a class="text-[#9fa7ff] font-bold hover:text-[#9fa7ff] transition-colors duration-300" href="#">Dashboard</a>
+<a class="text-[#a3aac4] hover:text-[#9fa7ff] transition-colors duration-300" href="#">Analytics</a>
+<a class="text-[#a3aac4] hover:text-[#9fa7ff] transition-colors duration-300" href="#">Team</a>
+<a class="text-[#a3aac4] hover:text-[#9fa7ff] transition-colors duration-300" href="#">Projects</a>
+</div>
+<div class="flex items-center gap-6">
+<div class="hidden sm:flex items-center gap-4 text-[#a3aac4]">
+<button class="material-symbols-outlined p-2 hover:text-[#9fa7ff] transition-colors active:scale-95 duration-200">notifications</button>
+<button class="material-symbols-outlined p-2 hover:text-[#9fa7ff] transition-colors active:scale-95 duration-200">settings</button>
+</div>
+<div class="h-10 w-10 rounded-full overflow-hidden border border-outline-variant/20">
+<img alt="User profile" class="w-full h-full object-cover" data-alt="Close-up portrait of a professional woman in a modern workspace with soft indigo ambient lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJgNaSQ1r2rmXFTD1K89SGtcglXG9hsoUTL7H9avmFxyybUbNd7BOLUi-nWgKzO5hGAiiv5SA2fOpKPIYOGfFYba_VnMX_uNvB1XCViE4w4-4JuveoNLuUDm_3usGIWL4UF8Vp6NjPoAVP-89GxAEkLs0-DoEW82euZLJSN0zA8gmbuiEChllrzjfSsR1jQSE7L3Co_O6P3u7A2MQfqx7dKBupMT37K9-I_VKI831Se5OmBfVq6yA9Cf8Ax6L7ZVKSihLakciQQ0Q"/>
+</div>
+</div>
+</div>
+</nav>
+<main class="pt-20">
+<!-- Hero Section -->
+<section class="relative min-h-[921px] flex items-center justify-center overflow-hidden px-8">
+<!-- Background Atmospheric Glows -->
+<div class="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-primary/10 blur-[120px] rounded-full"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[50%] h-[50%] bg-secondary-container/20 blur-[120px] rounded-full"></div>
+<div class="max-w-7xl mx-auto w-full grid lg:grid-cols-2 gap-20 items-center">
+<div class="z-10">
+<span class="inline-block py-1 px-4 mb-6 rounded-full bg-secondary-container text-primary text-xs font-bold tracking-widest uppercase">Platform 2.0 is live</span>
+<h1 class="headline-font text-6xl md:text-8xl font-extrabold text-on-surface leading-[0.9] tracking-tighter mb-8">
+                        Connect <span class="text-primary italic">instantly</span>, share everything
+                    </h1>
+<p class="text-on-surface-variant text-xl max-w-lg mb-10 leading-relaxed">
+                        The ethereal workspace for high-performance teams. Experience atmospheric depth and seamless collaboration in a digital sanctuary designed for focus.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<button class="px-8 py-4 bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold rounded-lg shadow-lg shadow-primary/20 hover:shadow-primary/40 transition-all active:scale-95">
+                            Get Started Free
+                        </button>
+<button class="px-8 py-4 bg-transparent border border-outline-variant/20 text-on-surface font-bold rounded-lg hover:bg-surface-container transition-all active:scale-95">
+                            View Demo
+                        </button>
+</div>
+</div>
+<!-- Hero Bento Visual -->
+<div class="relative grid grid-cols-12 gap-4">
+<div class="col-span-8 bg-surface-container-high rounded-xl p-6 shadow-2xl shadow-black/50 aspect-video relative overflow-hidden">
+<div class="absolute inset-0 opacity-40">
+<img alt="Hero visual" class="w-full h-full object-cover" data-alt="Abstract fluid wave pattern in deep indigo and violet with glowing particles and soft lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBwyP-bRsAfKLxcQ1bt4I8E8kE_cZg8-7Uk_4U-VzxoyfPrN8tbYMRrepLbceeZfPs8rVRzFviwSrdQzHayYzBphVBb01CMsKDCwN1FdUvRkVxDIMB5qFwJt8hE7AvpA9421aRTYaD-FCbMdHIOpNSE-yn3k4lztL01CAAi8hGa8T6LF1o0xgHQ5Fl-Dx_hOqgBo43IKHtgIauhHbwuaQQUTZpaUmI0aiBn_8dXVGUmwf4cjGf1E-3bLb60_qhOqfK1HbTGj2izvis"/>
+</div>
+<div class="relative z-10 flex flex-col justify-end h-full">
+<p class="text-primary font-bold text-lg">Active Workspace</p>
+<p class="text-on-surface-variant text-sm">94% productivity increase this week</p>
+</div>
+</div>
+<div class="col-span-4 bg-secondary-container rounded-xl flex items-center justify-center p-4">
+<span class="material-symbols-outlined text-5xl text-primary" style="font-variation-settings: 'FILL' 1;">insights</span>
+</div>
+<div class="col-span-4 bg-surface-container-low rounded-xl p-6 aspect-square flex flex-col justify-between">
+<span class="material-symbols-outlined text-primary text-3xl">chat_bubble</span>
+<div class="flex -space-x-2">
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-slate-500"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-indigo-500"></div>
+<div class="w-8 h-8 rounded-full border-2 border-surface bg-violet-500"></div>
+</div>
+</div>
+<div class="col-span-8 bg-surface-container-highest rounded-xl p-6 flex items-center gap-6">
+<div class="p-3 rounded-lg bg-surface-dim">
+<span class="material-symbols-outlined text-primary">folder_open</span>
+</div>
+<div>
+<p class="text-on-surface font-bold">24 Projects</p>
+<p class="text-on-surface-variant text-xs">Recently synced across 12 regions</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Features Bento Grid -->
+<section class="py-32 px-8 bg-surface-container-low relative">
+<div class="max-w-7xl mx-auto">
+<div class="mb-20">
+<h2 class="headline-font text-4xl md:text-5xl font-extrabold text-primary mb-6">Designed for Depth.</h2>
+<p class="text-on-surface-variant text-lg max-w-2xl">We've eliminated the clutter. No lines, no noise—just pure focus through tonal layering and ethereal design principles.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Feature 1 -->
+<div class="md:col-span-2 bg-surface-container rounded-2xl p-10 flex flex-col justify-between min-h-[400px] hover:bg-surface-container-high transition-colors group">
+<div class="max-w-md">
+<h3 class="headline-font text-3xl font-bold text-on-surface mb-4">Atmospheric Context</h3>
+<p class="text-on-surface-variant leading-relaxed">Our AI-driven dashboard adjusts its tonal depth based on your task priority, reducing eye strain and cognitive load.</p>
+</div>
+<div class="mt-8 overflow-hidden rounded-xl h-48 bg-surface-dim relative">
+<img alt="Feature visualization" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-700" data-alt="Futuristic digital interface with glowing nodes and lines on a dark background representing high-speed connectivity" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxD05xZKeIQ1Qhl-rtl1ves0BxIfOtdTC3VnjWTbrftgdnaXBPc21VsSn-j892Qi75D5VssreMjUkIttJXUj3ySSvO035zhKwMjrL73PCb70t17qV-cyQDMUyhJw3dW27AyvqEDqzB-KaIBL-RrgHp6IacTctq6wK570Ym75oXLB8AetbFxJEAKG4qa44KgOnVppJ7YAxTU5tZNAukrG8oeBd-YFHpMdWuAbifD6KrpxIrlzmLuc6U6EIQ4GjgnxFU6VGd9BpBhX4"/>
+</div>
+</div>
+<!-- Feature 2 -->
+<div class="bg-primary-container rounded-2xl p-10 flex flex-col justify-between min-h-[400px] text-on-primary-container">
+<span class="material-symbols-outlined text-6xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+<div>
+<h3 class="headline-font text-2xl font-black mb-4">Instant Sync</h3>
+<p class="opacity-80">Zero-latency sharing across every device in your workspace ecosystem.</p>
+</div>
+</div>
+<!-- Feature 3 -->
+<div class="bg-surface-container-highest rounded-2xl p-10 flex flex-col justify-between min-h-[400px]">
+<div>
+<span class="material-symbols-outlined text-primary text-4xl mb-6">lock</span>
+<h3 class="headline-font text-2xl font-bold text-on-surface mb-4">Quantum Privacy</h3>
+<p class="text-on-surface-variant">End-to-end encryption wrapped in a beautiful, accessible security suite.</p>
+</div>
+<div class="flex items-center gap-2 text-primary font-bold">
+                            Learn more <span class="material-symbols-outlined">arrow_forward</span>
+</div>
+</div>
+<!-- Feature 4 -->
+<div class="md:col-span-2 bg-surface-container rounded-2xl p-10 flex items-center gap-10">
+<div class="flex-1">
+<h3 class="headline-font text-3xl font-bold text-on-surface mb-4">Collaborative Flow</h3>
+<p class="text-on-surface-variant">Work side-by-side with your team in high-fidelity canvases that feel as tactile as paper.</p>
+</div>
+<div class="hidden sm:grid grid-cols-2 gap-4 flex-1">
+<div class="aspect-square rounded-full bg-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-4xl">group</span>
+</div>
+<div class="aspect-square rounded-full bg-surface-container-high flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-4xl">share</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Stats / Proof Section -->
+<section class="py-32 px-8">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-20">
+<div class="max-w-md">
+<h2 class="headline-font text-5xl font-extrabold text-on-surface leading-tight">Trusted by the creators of tomorrow.</h2>
+</div>
+<div class="grid grid-cols-2 gap-12">
+<div>
+<p class="text-primary text-6xl font-black headline-font tracking-tighter">500k+</p>
+<p class="text-on-surface-variant uppercase tracking-widest text-xs font-bold mt-2">Active Users</p>
+</div>
+<div>
+<p class="text-primary text-6xl font-black headline-font tracking-tighter">99.9</p>
+<p class="text-on-surface-variant uppercase tracking-widest text-xs font-bold mt-2">Uptime %</p>
+</div>
+<div>
+<p class="text-primary text-6xl font-black headline-font tracking-tighter">12ms</p>
+<p class="text-on-surface-variant uppercase tracking-widest text-xs font-bold mt-2">Avg Latency</p>
+</div>
+<div>
+<p class="text-primary text-6xl font-black headline-font tracking-tighter">4.9/5</p>
+<p class="text-on-surface-variant uppercase tracking-widest text-xs font-bold mt-2">User Rating</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Call to Action -->
+<section class="py-20 px-8">
+<div class="max-w-7xl mx-auto rounded-3xl bg-surface-variant relative overflow-hidden p-16 md:p-24 text-center">
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/10 via-transparent to-secondary/10"></div>
+<div class="relative z-10 max-w-2xl mx-auto">
+<h2 class="headline-font text-4xl md:text-6xl font-extrabold text-on-surface mb-8 leading-tight">Ready to enter the sanctuary?</h2>
+<p class="text-on-surface-variant text-xl mb-12">Join thousands of teams already building the future on Patra Connect.</p>
+<button class="px-12 py-5 bg-on-surface text-surface-dim headline-font font-black rounded-xl hover:scale-105 transition-transform duration-300">
+                        Create Your Workspace
+                    </button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-[#060e20] border-t border-[#40485d]/15">
+<div class="flex flex-col items-center gap-8 px-12 py-12 max-w-7xl mx-auto w-full">
+<div class="text-lg font-bold text-[#dee5ff] headline-font uppercase tracking-widest">
+                Patra Connect
+            </div>
+<div class="flex flex-wrap justify-center gap-10 font-['Plus_Jakarta_Sans'] text-xs uppercase tracking-widest font-medium">
+<a class="text-[#a3aac4] hover:text-[#9fa7ff] transition-colors cursor-pointer" href="#">Privacy Policy</a>
+<a class="text-[#a3aac4] hover:text-[#9fa7ff] transition-colors cursor-pointer" href="#">Terms of Service</a>
+<a class="text-[#a3aac4] hover:text-[#9fa7ff] transition-colors cursor-pointer" href="#">Support</a>
+<a class="text-[#a3aac4] hover:text-[#9fa7ff] transition-colors cursor-pointer" href="#">API Docs</a>
+</div>
+<div class="text-[#a3aac4] text-[10px] uppercase tracking-[0.2em] opacity-50">
+                © 2024 Patra Connect. All rights reserved.
+            </div>
+</div>
+</footer>
+<!-- FAB (Suppressed on Landing Page per rules) -->
+</body></html>
