@@ -40,7 +40,8 @@
             display: flex;
             flex-direction: column;
             padding: 1.5rem;
-            transition: all 0.3s ease;
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s ease;
+            z-index: 50;
         }
 
         .sidebar-header {
@@ -117,11 +118,24 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            padding: 0 2rem;
+            padding: 0 1rem;
             position: sticky;
             top: 0;
             z-index: 10;
         }
+
+        .toggle-btn {
+            display: none;
+            cursor: pointer;
+            padding: 0.5rem;
+            color: var(--text-main);
+            background: none;
+            border: none;
+            border-radius: 0.5rem;
+            transition: background 0.2s;
+        }
+
+        .toggle-btn:hover { background: rgba(255, 255, 255, 0.1); }
 
         .page-title {
             font-size: 1.125rem;
@@ -243,16 +257,53 @@
         ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
         ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
 
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 40;
+            backdrop-filter: blur(4px);
+        }
+
         @media (max-width: 1024px) {
             .sidebar { width: 80px; padding: 1rem; }
             .logo-text, .nav-link span { display: none; }
             .sidebar-header { justify-content: center; }
+            .top-bar { padding: 0 1.5rem; }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                height: 100vh;
+                transform: translateX(-100%);
+                width: 260px;
+                display: flex !important;
+            }
+
+            .sidebar-header { justify-content: flex-start; }
+            .logo-text, .nav-link span { display: block; }
+            
+            .sidebar.show { transform: translateX(0); }
+            .sidebar-overlay.show { display: block; }
+
+            .toggle-btn { display: flex; align-items: center; justify-content: center; }
+            
+            .top-bar { padding: 0 1rem; }
+            .content-body { padding: 1.5rem; }
+        }
+
+        @media (max-width: 480px) {
+            .content-body { padding: 1rem; }
+            .top-bar .page-title { display: none; }
         }
     </style>
     {% block extra_css %}{% endblock %}
 </head>
 <body>
-    <aside class="sidebar">
+    <div class="sidebar-overlay" id="overlay" onclick="toggleSidebar()"></div>
+    <aside class="sidebar" id="sidebar">
         <div class="sidebar-header">
             <div class="logo-icon">
                 <i data-lucide="shield-check"></i>
@@ -315,7 +366,12 @@
 
     <main class="main-container">
         <header class="top-bar">
-            <h1 class="page-title">{% block page_title %}Dashboard{% endblock %}</h1>
+            <div style="display: flex; align-items: center; gap: 1rem;">
+                <button class="toggle-btn" onclick="toggleSidebar()">
+                    <i data-lucide="menu"></i>
+                </button>
+                <div class="page-title">{% block page_title %}{% endblock %}</div>
+            </div>
             <div class="user-profile">
                 <!-- User Profile Info Here -->
             </div>
@@ -328,6 +384,20 @@
 
     <script>
         lucide.createIcons();
+        
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('overlay');
+            sidebar.classList.toggle('show');
+            overlay.classList.toggle('show');
+            
+            // Prevent body scroll when menu is open
+            if (sidebar.classList.contains('show')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
     </script>
     {% block extra_js %}{% endblock %}
 </body>

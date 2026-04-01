@@ -64,6 +64,17 @@ class ChatConsumer(AsyncWebsocketConsumer):
                 await self.channel_layer.group_send(self.room_group_name, {
                     'type': 'message_deleted', 'message_id': msg_id
                 })
+            elif delete_mode == 'for_me':
+                await self.send(text_data=json.dumps({
+                    'type': 'delete', 'message_id': msg_id
+                }))
+
+        elif event_type == 'clear_chat':
+            recipient_id = data['recipient_id']
+            await self.clear_chat_logic(sender, recipient_id)
+            await self.send(text_data=json.dumps({
+                'type': 'chat_cleared'
+            }))
 
         elif event_type == 'pin':
             msg_id = data['message_id']
@@ -82,7 +93,8 @@ class ChatConsumer(AsyncWebsocketConsumer):
         await self.send(text_data=json.dumps({
             'type': 'message', 'message': event['message'], 'message_id': event['message_id'],
             'sender': event['sender'], 'timestamp': event['timestamp'], 'is_flagged': event['is_flagged'],
-            'is_me': event['sender'] == self.scope['user'].username
+            'is_me': event['sender'] == self.scope['user'].username,
+            'attachment': event.get('attachment_url', None)
         }))
 
     async def message_deleted(self, event):
@@ -124,6 +136,14 @@ class ChatConsumer(AsyncWebsocketConsumer):
         elif mode == 'for_everyone' and msg.sender == user:
             msg.is_deleted_for_everyone = True
             msg.save()
+
+    @database_sync_to_async
+    def clear_chat_logic(self, user, recipient_id):
+        messages = Message.objects.filter(
+            Q(sender=user, recipient_id=recipient_id) | Q(sender_id=recipient_id, recipient=user)
+        )
+        for msg in messages:
+            msg.deleted_by.add(user)
 
     @database_sync_to_async
     def toggle_pin(self, msg_id):

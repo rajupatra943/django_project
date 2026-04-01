@@ -4,21 +4,21 @@
 {% block page_title %}User Management{% endblock %}
 
 {% block content %}
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
-    <form action="{% url 'administration:user_management' %}" method="GET" style="display: flex; gap: 1rem; width: 400px; position: relative;">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2rem;">
+    <form action="{% url 'administration:user_management' %}" method="GET" style="display: flex; gap: 1rem; width: 100%; max-width: 400px; position: relative;">
         <i data-lucide="search" style="position: absolute; left: 1rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); width: 18px; height: 18px;"></i>
         <input type="text" name="search" value="{{ search_query }}" placeholder="Search username or email..." 
-            style="width: 100%; border: 1px solid var(--border); border-radius: 0.5rem; background-color: var(--card-bg); color: var(--text-main); padding: 0.75rem 1rem 0.75rem 2.75rem;">
+            style="width: 100%; border: 1px solid var(--border); border-radius: 0.5rem; background-color: var(--card-bg); color: var(--text-main); padding: 0.75rem 1rem 0.75rem 2.75rem; font-size: 0.875rem;">
     </form>
     
-    <a href="{% url 'administration:export_users_csv' %}" class="btn btn-outline">
+    <a href="{% url 'administration:export_users_csv' %}" class="btn btn-outline" style="width: 100%; max-width: 200px; justify-content: center;">
         <i data-lucide="download"></i>
         Export CSV
     </a>
 </div>
 
-<div class="table-container">
-    <table>
+<div class="table-container" style="overflow-x: auto;">
+    <table style="min-width: 800px;">
         <thead>
             <tr>
                 <th>User</th>

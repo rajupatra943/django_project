@@ -8,6 +8,7 @@
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
     <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
     <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script type="module" src="https://cdn.jsdelivr.net/npm/emoji-picker-element@^1/index.js"></script>
     <script id="tailwind-config">
         tailwind.config = {
             darkMode: "class",
@@ -34,25 +35,25 @@
         #notification-toast.show { transform: translateY(0); }
     </style>
 </head>
-<body class="bg-surface font-body text-on-surface flex h-screen overflow-hidden">
-    <!-- Desktop Sidebar -->
-    <aside class="hidden lg:flex h-screen w-72 flex-col p-6 gap-y-6 bg-surface-container border-r border-white/5">
+<body class="bg-surface font-body text-on-surface flex flex-col lg:flex-row min-h-screen lg:h-screen overflow-x-hidden lg:overflow-hidden">
+    <!-- Navbar / Sidebar -->
+    <aside class="flex h-auto lg:h-screen w-full lg:w-72 flex-col p-4 lg:p-6 gap-y-4 lg:gap-y-6 bg-surface-container border-b lg:border-b-0 lg:border-r border-white/5 shrink-0 z-20">
         <div class="flex items-center gap-3 px-2">
             <div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-surface shadow-lg shadow-primary/20 hover:rotate-12 transition-transform cursor-pointer">
                 <span class="material-symbols-outlined font-bold">hub</span>
             </div>
             <h1 class="font-headline font-bold text-xl tracking-tight">Patra Connect</h1>
         </div>
-        <nav class="flex-1 space-y-1">
-            <a href="{% url 'chat:dashboard' %}" class="bg-primary/10 text-primary rounded-xl flex items-center gap-3 px-4 py-3">
+        <nav class="flex flex-row lg:flex-col lg:flex-1 gap-2 overflow-x-auto lg:overflow-visible pb-2 lg:pb-0 no-scrollbar">
+            <a href="{% url 'chat:dashboard' %}" class="bg-primary/10 text-primary rounded-xl flex items-center justify-center lg:justify-start gap-3 px-4 py-3 whitespace-nowrap shrink-0">
                 <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">chat</span>
                 <span class="font-semibold text-sm">Messages</span>
             </a>
-            <a href="{% url 'accounts:profile' %}" class="hover:bg-white/5 rounded-xl flex items-center gap-3 px-4 py-3 transition-all text-on-surface-variant hover:text-on-surface">
+            <a href="{% url 'accounts:profile' %}" class="hover:bg-white/5 rounded-xl flex items-center justify-center lg:justify-start gap-3 px-4 py-3 transition-all text-on-surface-variant hover:text-on-surface whitespace-nowrap shrink-0">
                 <span class="material-symbols-outlined">account_circle</span>
                 <span class="font-medium text-sm">Profile</span>
             </a>
-            <a href="{% url 'accounts:logout' %}" class="hover:bg-red-400/5 rounded-xl flex items-center gap-3 px-4 py-3 text-on-surface-variant hover:text-red-400">
+            <a href="{% url 'accounts:logout' %}" class="hover:bg-red-400/5 rounded-xl flex items-center justify-center lg:justify-start gap-3 px-4 py-3 text-on-surface-variant hover:text-red-400 whitespace-nowrap shrink-0">
                 <span class="material-symbols-outlined">logout</span>
                 <span class="font-medium text-sm">Logout</span>
             </a>
@@ -60,28 +61,28 @@
     </aside>
 
     <!-- Main Workspace -->
-    <main class="{% if not target_user %}hidden lg:flex{% else %}flex{% endif %} flex-1 flex flex-col relative bg-surface h-full overflow-hidden shadow-2xl">
-        <header class="w-full flex justify-between items-center px-8 h-20 border-b border-white/5 bg-surface/50 backdrop-blur-xl sticky top-0 z-40">
-            <div class="flex items-center gap-4">
+    <main class="flex w-full lg:flex-1 flex-col relative bg-surface h-[70vh] lg:h-full overflow-hidden shadow-2xl z-10">
+        <header class="w-full flex justify-between items-center px-4 md:px-8 h-20 border-b border-white/5 bg-surface/50 backdrop-blur-xl sticky top-0 z-40">
+            <div class="flex items-center gap-3 md:gap-4 overflow-hidden">
                 {% if target_user %}
-                <a href="{% url 'chat:dashboard' %}" class="lg:hidden w-10 h-10 rounded-full hover:bg-white/5 flex items-center justify-center">
-                    <span class="material-symbols-outlined">arrow_back</span>
-                </a>
-                <div class="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center text-primary font-bold border border-primary/20">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-primary/20 flex-shrink-0 flex items-center justify-center text-primary font-bold border border-primary/20">
                     {{ target_user.username|make_list|first|upper }}
                 </div>
-                <div>
-                    <h2 class="font-headline font-bold text-lg leading-none">{{ target_user.username }}</h2>
-                    <p id="target-status" class="text-[10px] text-green-400 font-bold uppercase tracking-wider mt-1.5 flex items-center gap-1.5 animate-pulse">Online Now</p>
+                <div class="overflow-hidden">
+                    <h2 class="font-headline font-bold text-base sm:text-lg leading-none truncate">{{ target_user.username }}</h2>
+                    <p id="target-status" class="text-[9px] sm:text-[10px] text-green-400 font-bold uppercase tracking-wider mt-1 sm:mt-1.5 flex items-center gap-1 sm:gap-1.5 animate-pulse">Online Now</p>
                 </div>
                 {% else %}
-                <h2 class="font-headline font-bold text-lg">Your Workspace</h2>
+                <h2 class="font-headline font-bold text-base sm:text-lg">Your Workspace</h2>
                 {% endif %}
             </div>
             
             {% if target_user %}
             <div class="flex items-center gap-4">
                 <div id="typing-indicator" class="hidden text-xs text-primary/60 font-medium italic">typing...</div>
+                <button onclick="clearChat()" title="Clear Chat" class="w-10 h-10 rounded-full hover:bg-red-400/10 flex items-center justify-center text-red-500 hover:text-red-400 transition-colors tooltip">
+                    <span class="material-symbols-outlined">delete_sweep</span>
+                </button>
                 <button onclick="toggleSearch()" class="w-10 h-10 rounded-full hover:bg-white/5 flex items-center justify-center">
                     <span class="material-symbols-outlined">search</span>
                 </button>
@@ -90,39 +91,49 @@
         </header>
 
         <!-- Search Bar Inside Chat -->
-        <div id="chat-search-bar" class="hidden px-8 py-3 bg-surface-container/50 border-b border-white/5 flex items-center gap-3">
-            <span class="material-symbols-outlined text-primary">search</span>
-            <input id="chat-search-input" oninput="searchInChat()" class="flex-1 bg-transparent border-none focus:ring-0 text-sm font-body" placeholder="Search for messages in this chat..." type="text"/>
-            <button onclick="toggleSearch()" class="text-on-surface-variant hover:text-on-surface">Close</button>
+        <div id="chat-search-bar" class="hidden px-4 md:px-8 py-3 bg-surface-container/50 border-b border-white/5 flex items-center gap-2 sm:gap-3">
+            <span class="material-symbols-outlined text-primary text-sm sm:text-base">search</span>
+            <input id="chat-search-input" oninput="searchInChat()" class="flex-1 bg-transparent border-none focus:ring-0 text-xs sm:text-sm font-body" placeholder="Search for messages..." type="text"/>
+            <button onclick="toggleSearch()" class="text-[10px] sm:text-on-surface-variant hover:text-on-surface uppercase font-bold">Close</button>
         </div>
 
         <!-- Pinned Messages Header -->
-        <div id="pinned-messages-container" class="hidden px-8 py-2 bg-primary/10 border-b border-primary/20 space-y-1">
+        <div id="pinned-messages-container" class="hidden px-4 md:px-8 py-2 bg-primary/10 border-b border-primary/20 space-y-1">
             <p class="text-[8px] uppercase tracking-widest font-black text-primary">Pinned Messages</p>
             <div id="pins-list" class="flex gap-4 overflow-x-auto pb-1 no-scrollbar"></div>
         </div>
 
         <!-- Scrollable Messages Area -->
-        <section id="chat-messages" class="flex-1 overflow-y-auto px-8 py-6 space-y-6" onscroll="handleScroll(this)">
+        <section id="chat-messages" class="flex-1 overflow-y-auto px-4 md:px-8 py-6 space-y-6" onscroll="handleScroll(this)">
             <div id="load-more" class="hidden py-4 text-center">
                 <button class="text-[10px] uppercase tracking-widest font-bold text-primary hover:underline">Load older messages</button>
             </div>
             {% if target_user %}
             {% for msg in messages %}
                 {% if not msg.is_deleted_for_everyone %}
-                <div id="msg-{{ msg.message_id }}" class="group message-row flex gap-3 max-w-[85%] lg:max-w-2xl {% if msg.sender == request.user %}ml-auto flex-row-reverse{% endif %} relative">
+                <div id="msg-{{ msg.message_id }}" class="group message-row flex gap-2 sm:gap-3 max-w-[95%] sm:max-w-[85%] lg:max-w-2xl {% if msg.sender == request.user %}ml-auto flex-row-reverse{% endif %} relative">
                     <div class="space-y-1 {% if msg.sender == request.user %}text-right{% endif %}">
-                        <div class="{% if msg.is_pinned %}pin-message{% endif %} {% if msg.sender == request.user %}bg-primary text-surface{% else %}glass-chat text-on-surface{% endif %} px-4 py-2.5 rounded-2xl shadow-sm relative hover:shadow-xl transition-shadow">
-                            <p class="text-sm leading-relaxed">{{ msg.content }}</p>
+                        <div class="{% if msg.is_pinned %}pin-message{% endif %} {% if msg.sender == request.user %}bg-primary text-surface{% else %}glass-chat text-on-surface{% endif %} px-3 sm:px-4 py-2 sm:py-2.5 rounded-2xl shadow-sm relative group">
+                            {% if msg.attachment %}
+                                {% if msg.attachment.url|lower|slice:"-4:" in ".jpg,.png,.gif,.webp" or msg.attachment.url|lower|slice:"-5:" == ".jpeg" %}
+                                    <img src="{{ msg.attachment.url }}" class="max-w-[150px] sm:max-w-[200px] lg:max-w-xs rounded-xl shadow-lg mt-1 mb-2 cursor-pointer border border-black/10" alt="Attachment" />
+                                {% else %}
+                                    <a href="{{ msg.attachment.url }}" target="_blank" class="flex items-center gap-2 mt-1 mb-2 bg-black/10 p-2 rounded-lg hover:bg-black/20 transition border border-black/5 w-fit">
+                                        <span class="material-symbols-outlined text-base sm:text-xl">description</span>
+                                        <span class="text-[10px] sm:text-xs truncate max-w-[100px] sm:max-w-[150px] font-bold underline">Download File</span>
+                                    </a>
+                                {% endif %}
+                            {% endif %}
+                            {% if msg.content %}<p class="text-xs sm:text-sm leading-relaxed">{{ msg.content }}</p>{% endif %}
                             
                             <!-- Action Menu -->
-                            <div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-surface-container rounded-full px-4 py-2 flex gap-4 shadow-2xl border border-white/5 opacity-0 group-hover:opacity-100 transition-all scale-75 group-hover:scale-100 z-50">
-                                <button onclick="deleteMsg({{ msg.message_id }}, 'for_everyone')" class="material-symbols-outlined text-sm hover:text-red-400">delete_forever</button>
-                                <button onclick="deleteMsg({{ msg.message_id }}, 'for_me')" class="material-symbols-outlined text-sm hover:text-orange-400">delete</button>
-                                <button onclick="pinMsg({{ msg.message_id }})" class="material-symbols-outlined text-sm hover:text-primary">push_pin</button>
+                            <div class="absolute -top-10 sm:-top-12 left-1/2 -translate-x-1/2 bg-surface-container rounded-full px-3 sm:px-4 py-1.5 sm:py-2 flex gap-3 sm:gap-4 shadow-2xl border border-white/5 opacity-0 group-hover:opacity-100 lg:group-hover:opacity-100 lg:opacity-0 transition-all scale-75 group-hover:scale-100 z-50">
+                                <button onclick="deleteMsg({{ msg.message_id }}, 'for_everyone')" class="material-symbols-outlined text-xs sm:text-sm hover:text-red-400">delete_forever</button>
+                                <button onclick="deleteMsg({{ msg.message_id }}, 'for_me')" class="material-symbols-outlined text-xs sm:text-sm hover:text-orange-400">delete</button>
+                                <button onclick="pinMsg({{ msg.message_id }})" class="material-symbols-outlined text-xs sm:text-sm hover:text-primary">push_pin</button>
                             </div>
                         </div>
-                        <span class="text-[9px] uppercase tracking-widest text-on-surface-variant/40 font-black px-1">{{ msg.timestamp }}</span>
+                        <span class="text-[8px] sm:text-[9px] uppercase tracking-widest text-on-surface-variant/40 font-black px-1">{{ msg.timestamp }}</span>
                     </div>
                 </div>
                 {% endif %}
@@ -131,13 +142,25 @@
         </section>
 
         {% if target_user %}
-        <footer class="p-6 bg-gradient-to-t from-surface to-transparent">
-            <div id="ai-warning" class="hidden p-3 bg-red-400/10 border border-red-400/20 text-[10px] text-red-400 rounded-xl mb-4 uppercase tracking-widest font-bold">⚠️ Warning: Using disrespectful language may result in a ban.</div>
-            <form id="message-form" class="bg-surface-accent/30 border border-white/5 p-1.5 rounded-2xl flex items-center gap-2 shadow-2xl focus-within:ring-2 ring-primary/20">
+        <footer class="p-3 sm:p-6 bg-gradient-to-t from-surface to-transparent relative">
+            <div id="ai-warning" class="hidden p-3 bg-red-400/10 border border-red-400/20 text-[10px] text-red-400 rounded-xl mb-4 uppercase tracking-widest font-bold">⚠️ Warning: disrespect language is banned.</div>
+            
+            <div id="emoji-picker-container" class="hidden absolute bottom-[70px] sm:bottom-[80px] left-3 sm:left-6 z-50 shadow-2xl rounded-2xl overflow-hidden border border-white/10 animate-pulse-once max-w-[calc(100vw-24px)]">
+                <emoji-picker class="dark w-full"></emoji-picker>
+            </div>
+            
+            <form id="message-form" class="bg-surface-accent/30 border border-white/5 p-1 rounded-2xl flex items-center gap-1 sm:gap-2 shadow-2xl focus-within:ring-2 ring-primary/20 relative">
                 {% csrf_token %}
-                <input id="message-input" autocomplete="off" class="flex-1 bg-transparent border-none focus:ring-0 px-4 text-sm placeholder:text-on-surface-variant/40 font-body" placeholder="Type something ethereal..." type="text" />
-                <button type="submit" class="bg-primary text-surface p-2.5 rounded-xl shadow-lg hover:rotate-12 transition-transform">
-                    <span class="material-symbols-outlined font-bold" style="font-variation-settings: 'FILL' 1;">send</span>
+                <button type="button" onclick="toggleEmojiPicker()" title="Add Emoji" class="p-2 text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center rounded-xl hover:bg-white/5">
+                    <span class="material-symbols-outlined text-xl sm:text-2xl">mood</span>
+                </button>
+                <input type="file" id="file-upload" class="hidden" onchange="handleFileUpload(event)" />
+                <label for="file-upload" title="Attach file" class="p-2 text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center rounded-xl hover:bg-white/5 cursor-pointer m-0">
+                    <span class="material-symbols-outlined text-xl sm:text-2xl">attach_file</span>
+                </label>
+                <input id="message-input" autocomplete="off" class="flex-1 bg-transparent border-none focus:ring-0 px-1 sm:px-2 text-xs sm:text-sm placeholder:text-on-surface-variant/40 font-body" placeholder="Type..." type="text" />
+                <button type="submit" class="bg-primary text-surface p-2 sm:p-2.5 rounded-xl shadow-lg hover:rotate-12 transition-transform">
+                    <span class="material-symbols-outlined font-bold text-lg" style="font-variation-settings: 'FILL' 1;">send</span>
                 </button>
             </form>
         </footer>
@@ -153,22 +176,33 @@
         </div>
     </div>
 
-    <!-- Right Panels: Participants & Badges -->
-    <aside class="{% if target_user %}hidden xl:flex{% else %}flex{% endif %} w-full lg:w-80 bg-surface-container border-l border-white/5 flex-col p-6 h-full">
-        <h3 class="font-headline font-bold text-lg mb-6">Participants</h3>
-        <div id="user-list" class="space-y-1 overflow-y-auto pr-2">
-            {% for user in available_users %}
-            <a href="{% url 'chat:chat_with_user' user.username %}" class="flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition-all group relative">
-                <div class="w-10 h-10 rounded-xl bg-surface-accent flex items-center justify-center font-bold text-primary group-hover:scale-110 transition-transform">
-                    {{ user.username|make_list|first|upper }}
+    <aside class="flex w-full lg:w-80 bg-surface-container border-t lg:border-t-0 lg:border-l border-white/5 flex-col p-4 md:p-6 h-auto lg:h-full shrink-0 z-20">
+        <div class="flex flex-col gap-3 sm:gap-4 mb-4 md:mb-6">
+            <button onclick="toggleParticipants()" class="flex items-center justify-between w-full font-headline font-bold text-base sm:text-lg leading-none hover:text-primary transition-colors">
+                <span>Participants</span>
+                <span id="participants-arrow" class="material-symbols-outlined transition-transform duration-300" style="transform: rotate(180deg);">expand_more</span>
+            </button>
+            <div id="participants-content" class="flex flex-col gap-3 sm:gap-4 mt-2">
+                <div class="relative w-full">
+                    <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-sm sm:text-base">search</span>
+                    <input type="text" id="participant-search" oninput="filterParticipants()" placeholder="Search users..." class="w-full bg-surface-accent/30 border border-white/5 focus:border-primary/50 focus:ring-1 focus:ring-primary/50 rounded-xl pl-9 pr-4 py-2 text-xs sm:text-sm text-on-surface placeholder:text-on-surface-variant/40 transition-all font-body overflow-hidden">
                 </div>
-                <div class="flex-1 min-w-0">
-                    <p class="font-bold text-sm text-on-surface">{{ user.username }}</p>
-                    <p class="text-[10px] text-on-surface-variant truncate">Say hi to {{ user.username }}</p>
+                <div id="user-list" class="space-y-1 overflow-y-auto pr-2 max-h-[40vh] lg:max-h-[70vh]">
+                    {% for user in available_users %}
+                    <a href="{% url 'chat:chat_with_user' user.username %}" class="participant-item flex items-center gap-3 p-3 rounded-xl hover:bg-white/5 transition-all group relative" data-username="{{ user.username|lower }}">
+                        <div class="w-10 h-10 rounded-xl bg-surface-accent flex items-center justify-center font-bold text-primary group-hover:scale-110 transition-transform">
+                            {{ user.username|make_list|first|upper }}
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="font-bold text-sm text-on-surface">{{ user.username }}</p>
+                            <p class="text-[10px] text-on-surface-variant truncate">Say hi to {{ user.username }}</p>
+                        </div>
+                        <div id="unread-{{ user.id }}" class="hidden bg-primary text-surface px-1.5 py-0.5 rounded-full text-[8px] font-black animate-bounce">1</div>
+                    </a>
+                    {% endfor %}
                 </div>
-                <div id="unread-{{ user.id }}" class="hidden bg-primary text-surface px-1.5 py-0.5 rounded-full text-[8px] font-black animate-bounce">1</div>
-            </a>
-            {% endfor %}
+                <div id="no-participants" class="hidden text-center text-[10px] text-on-surface-variant py-4 italic font-medium">No users found.</div>
+            </div>
         </div>
     </aside>
 
@@ -204,6 +238,8 @@
                 document.getElementById('typing-indicator').classList.toggle('hidden', !data.typing);
             } else if (data.type === 'notification') {
                 showToast(data.sender, data.content);
+            } else if (data.type === 'chat_cleared') {
+                chatBox.innerHTML = '';
             }
         };
 
@@ -211,10 +247,24 @@
             const div = document.createElement('div');
             div.id = `msg-${data.message_id}`;
             div.className = `group message-row flex gap-3 max-w-[85%] lg:max-w-2xl ${data.is_me ? 'ml-auto flex-row-reverse' : ''} relative`;
+            
+            let contentHTML = ``;
+            if (data.attachment) {
+                const ext = data.attachment.split('.').pop().toLowerCase();
+                if (['jpg', 'jpeg', 'png', 'gif', 'webp'].includes(ext)) {
+                    contentHTML += `<img src="${data.attachment}" class="max-w-[200px] lg:max-w-xs rounded-xl shadow-lg mt-1 mb-2 cursor-pointer border border-black/10" alt="Attachment" />`;
+                } else {
+                    contentHTML += `<a href="${data.attachment}" target="_blank" class="flex items-center gap-2 mt-1 mb-2 bg-black/10 p-2 rounded-lg hover:bg-black/20 transition border border-black/5 w-fit"><span class="material-symbols-outlined text-xl">description</span><span class="text-xs truncate max-w-[150px] font-bold underline">Download File</span></a>`;
+                }
+            }
+            if (data.message || data.content) {
+                contentHTML += `<p class="text-sm leading-relaxed">${data.message || data.content}</p>`;
+            }
+
             div.innerHTML = `
                 <div class="space-y-1 ${data.is_me ? 'text-right' : ''}">
                     <div class="${data.is_pinned?'pin-message':''} ${data.is_me ? 'bg-primary text-surface' : 'glass-chat text-on-surface'} px-4 py-2.5 rounded-2xl shadow-sm relative group">
-                        <p class="text-sm leading-relaxed">${data.message || data.content}</p>
+                        ${contentHTML}
                         <div class="absolute -top-12 left-1/2 -translate-x-1/2 bg-surface-container rounded-full px-4 py-2 flex gap-4 shadow-2xl opacity-0 group-hover:opacity-100 transition-all scale-75 group-hover:scale-100 z-50">
                             <button onclick="deleteMsg(${data.message_id}, 'for_everyone')" class="material-symbols-outlined text-sm">delete_forever</button>
                             <button onclick="pinMsg(${data.message_id})" class="material-symbols-outlined text-sm">push_pin</button>
@@ -232,9 +282,89 @@
         };
 
         // Actions
+        function filterParticipants() {
+            const query = document.getElementById('participant-search').value.toLowerCase().trim();
+            const items = document.querySelectorAll('.participant-item');
+            let anyVisible = false;
+            
+            items.forEach(item => {
+                const username = item.getAttribute('data-username');
+                if (username.includes(query)) {
+                    item.style.display = 'flex';
+                    anyVisible = true;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+            
+            document.getElementById('no-participants').classList.toggle('hidden', anyVisible || items.length === 0);
+        }
+
+        function toggleParticipants() {
+            const content = document.getElementById('participants-content');
+            const arrow = document.getElementById('participants-arrow');
+            const isHidden = content.classList.contains('hidden');
+            
+            content.classList.toggle('hidden');
+            arrow.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
+        }
+
         function deleteMsg(id, mode) { chatSocket.send(JSON.stringify({'type': 'delete', 'message_id': id, 'mode': mode})); }
         function pinMsg(id) { chatSocket.send(JSON.stringify({'type': 'pin', 'message_id': id})); }
         function toggleSearch() { document.getElementById('chat-search-bar').classList.toggle('hidden'); }
+        function clearChat() {
+            if (confirm("Are you sure you want to clear your local copy of this chat? This cannot be undone.")) {
+                chatSocket.send(JSON.stringify({'type': 'clear_chat', 'recipient_id': targetUserId}));
+            }
+        }
+        function toggleEmojiPicker() { document.getElementById('emoji-picker-container').classList.toggle('hidden'); }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const picker = document.querySelector('emoji-picker');
+            if(picker) {
+                picker.addEventListener('emoji-click', event => {
+                    const messageInput = document.getElementById('message-input');
+                    messageInput.value += event.detail.unicode;
+                    messageInput.focus();
+                });
+            }
+            
+            document.addEventListener('click', (e) => {
+                const container = document.getElementById('emoji-picker-container');
+                if (container && !container.classList.contains('hidden') && !e.target.closest('#emoji-picker-container') && !e.target.closest('button[onclick="toggleEmojiPicker()"]')) {
+                    container.classList.add('hidden');
+                }
+            });
+        });
+        
+        async function handleFileUpload(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const formData = new FormData();
+            formData.append('file', file);
+            formData.append('recipient_id', targetUserId);
+            
+            const input = document.getElementById('message-input');
+            const ogPlaceholder = input.placeholder;
+            input.placeholder = 'Uploading ' + file.name + '...';
+            input.disabled = true;
+
+            try {
+                const response = await fetch('/chat/api/upload/', {
+                    method: 'POST',
+                    headers: { 'X-CSRFToken': document.querySelector('[name=csrfmiddlewaretoken]').value },
+                    body: formData
+                });
+                if (!response.ok) alert('Upload failed. Please try again.');
+            } catch (err) {
+                alert('Upload error.');
+            } finally {
+                input.placeholder = ogPlaceholder;
+                input.disabled = false;
+                e.target.value = '';
+                input.focus();
+            }
+        }
 
         // Pagination: Load older messages
         async function loadHistory(page) {

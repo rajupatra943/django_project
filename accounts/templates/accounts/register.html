@@ -29,8 +29,8 @@
 
     <!-- Popup Modal -->
     {% if messages %}
-    <div id="popup-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm">
-        <div class="bg-surface-container p-8 rounded-2xl shadow-2xl border border-white/5 max-w-sm w-full text-center scale-up animate-in fade-in duration-300">
+    <div id="popup-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm px-4">
+        <div class="bg-surface-container p-6 sm:p-8 rounded-2xl shadow-2xl border border-white/5 max-w-sm w-full text-center scale-up animate-in fade-in duration-300">
             <div class="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-4">
                 <span class="material-symbols-outlined text-3xl font-bold">check_circle</span>
             </div>
@@ -45,7 +45,7 @@
     </div>
     {% endif %}
 
-    <main class="w-full max-w-[480px] z-10 flex flex-col gap-8">
+    <main class="w-full max-w-[480px] z-10 flex flex-col gap-6 sm:gap-8 px-2">
         <div class="flex flex-col items-center gap-3 text-center">
             <div class="w-16 h-16 bg-primary/20 rounded-2xl border border-primary/30 flex items-center justify-center shadow-2xl rotate-3">
                 <span class="material-symbols-outlined text-primary text-3xl font-bold">hub</span>
@@ -53,25 +53,25 @@
             <h1 class="font-headline text-3xl font-extrabold tracking-tight text-on-surface">Patra Connect</h1>
             <p class="text-on-surface-variant font-medium text-sm">Patra welcomes you, Couples!</p>
         </div>
-        <div class="bg-surface-container shadow-2xl rounded-2xl p-8 border border-white/5 flex flex-col gap-8">
-            <div class="flex gap-6 border-b border-white/5">
-                <a href="{% url 'accounts:login' %}" class="pb-3 text-sm font-medium text-on-surface-variant hover:text-on-surface">Sign In</a>
-                <a href="{% url 'accounts:register' %}" class="pb-3 text-sm font-semibold text-primary border-b-2 border-primary">Create Account</a>
+        <div class="bg-surface-container shadow-2xl rounded-2xl p-5 sm:p-8 border border-white/5 flex flex-col gap-6 sm:gap-8 w-full">
+            <div class="flex gap-4 sm:gap-6 border-b border-white/5 flex-wrap">
+                <a href="{% url 'accounts:login' %}" class="pb-3 text-sm font-medium text-on-surface-variant hover:text-on-surface flex-1 text-center whitespace-nowrap">Sign In</a>
+                <a href="{% url 'accounts:register' %}" class="pb-3 text-sm font-semibold text-primary border-b-2 border-primary flex-1 text-center whitespace-nowrap">Create Account</a>
             </div>
             <form method="post" class="flex flex-col gap-6">
                 {% csrf_token %}
-                <div class="flex flex-col gap-2">
+                <div class="flex flex-col gap-2 w-full">
                     <label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant ml-1">Choose Username</label>
-                    <div class="relative group">
+                    <div class="relative group w-full">
                         <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg group-focus-within:text-primary transition-colors">alternate_email</span>
-                        <input name="username" class="w-full bg-surface/40 border-white/5 focus:border-primary/50 focus:ring-0 rounded-xl py-4 pl-12 pr-4 text-on-surface placeholder:text-on-surface-variant/40 transition-all font-medium" placeholder="your_username" type="text" required/>
+                        <input name="username" class="w-full bg-surface/40 border-white/5 focus:border-primary/50 focus:ring-0 rounded-xl py-3 sm:py-4 pl-12 pr-4 text-sm sm:text-base text-on-surface placeholder:text-on-surface-variant/40 transition-all font-medium" placeholder="your_username" type="text" required/>
                     </div>
                 </div>
-                <div class="flex flex-col gap-2">
+                <div class="flex flex-col gap-2 w-full">
                     <label class="text-xs font-bold uppercase tracking-widest text-on-surface-variant ml-1">Create Password</label>
-                    <div class="relative group">
+                    <div class="relative group w-full">
                         <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-lg group-focus-within:text-primary transition-colors">lock</span>
-                        <input name="password" class="w-full bg-surface/40 border-white/5 focus:border-primary/50 focus:ring-0 rounded-xl py-4 pl-12 pr-4 text-on-surface placeholder:text-on-surface-variant/40 transition-all font-medium" placeholder="••••••••" type="password" required/>
+                        <input name="password" class="w-full bg-surface/40 border-white/5 focus:border-primary/50 focus:ring-0 rounded-xl py-3 sm:py-4 pl-12 pr-4 text-sm sm:text-base text-on-surface placeholder:text-on-surface-variant/40 transition-all font-medium" placeholder="••••••••" type="password" required/>
                     </div>
                 </div>
                 <button class="mt-4 w-full bg-primary text-surface font-extrabold py-4 rounded-xl shadow-lg shadow-primary/20 hover:brightness-110 active:scale-95 transition-all text-sm" type="submit">
@@ -80,8 +80,5 @@
             </form>
         </div>
     </main>
-</body>
-</html>
-
 </body>
 </html>
